@@ -39,7 +39,7 @@ import online.draran.billing.core.designsystem.icon.AppIcons
 import online.draran.billing.core.designsystem.theme.BillingTheme
 import online.draran.billing.core.designsystem.theme.Spacing
 
-/** Who made the app, where to reach them, and what the app is built on. */
+/** Publisher information, support contact and open-source credits. */
 object AboutInfo {
     const val PUBLISHER = "Ghost Group of Industries"
     const val CONTACT = "Lucky Dubey"
@@ -130,7 +130,7 @@ fun AboutRoute(versionName: String, onBack: () -> Unit) {
                     Text("MIT Licence", style = MaterialTheme.typography.titleSmall)
                     Text(AboutInfo.COPYRIGHT, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
-                        "FreeBills is a rebranded edition. The original upstream MIT copyright notice is retained in the source licence; this edition is published by Ghost Group of Industries.",
+                        "FreeBills is published by Ghost Group of Industries.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     androidx.compose.foundation.layout.Row {
