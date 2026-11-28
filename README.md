@@ -160,7 +160,7 @@ copies in two safe places, and note the certificate fingerprint:
 bash tools/make-release-keystore.sh          # asks for a password, writes the key outside the repository
 # Windows PowerShell: powershell -ExecutionPolicy Bypass -File tools\make-release-keystore.ps1
 ./gradlew :app:assembleRelease :app:bundleRelease
-bash tools/sign-release.sh ~/kallaa-petti-signing/kallaa-petti-release.jks 2.1.0   # signs the APK and the .aab
+bash tools/sign-release.sh ~/freebills-signing/freebills-release.jks 2.1.0   # signs the APK and the .aab
 ```
 
 Losing the key means no update can ever be installed over the installed app.
@@ -193,7 +193,7 @@ decisions needed before the first public release are in
 ## Licence, privacy and credits
 
 - The app and its source code are released under the **MIT Licence**
-  ([LICENSE](LICENSE)). The original upstream MIT copyright notice is preserved in LICENSE.
+  ([LICENSE](LICENSE)). The applicable upstream MIT copyright notice is preserved in LICENSE as required by its licence terms.
 - **Privacy policy:** [docs/privacy-policy.md](docs/privacy-policy.md). Business data stays on the
   phone; the app has no account, no advertising and no tracking.
 - **Publisher:** Ghost Group of Industries · Lucky Dubey · lucky.org04@gmail.com
@@ -231,7 +231,7 @@ decisions needed before the first public release are in
     book, recent activity on Home, and a new Capital and loans report (PDF/CSV).
   - Suggested by a user, Mansoor Bohari.
 - **2.0.0**: Phone contacts, credits, licence and privacy policy.
-  - The About and credits screen shows the author's photo.
+  - The About and credits screen displays FreeBills publisher and support details.
   - New: add a customer or supplier from the phone's contacts (party form and the
     bill's customer picker) without the contacts permission; About and credits
     screen with the author's details, the MIT licence, the privacy policy link and
