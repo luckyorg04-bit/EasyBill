@@ -165,8 +165,7 @@ bash tools/sign-release.sh ~/freebills-signing/freebills-release.jks 2.1.0   # s
 
 Losing the key means no update can ever be installed over the installed app.
 
-Official releases are signed with the certificate whose SHA-256 fingerprint is
-`42:65:F6:84:1D:D6:FC:BC:AA:6A:B3:0F:4F:4D:7C:1C:3A:12:C3:0A:6D:30:AA:4A:EC:8E:36:7E:F7:33:D0:F8`.
+After generating your FreeBills release key, set the GitHub repository variable `EXPECTED_CERT_SHA256` to that key's SHA-256 fingerprint (without colons). Do not reuse the upstream developer's signing certificate.
 Check a downloaded APK with `apksigner verify --print-certs FreeBills-vX.Y.Z.apk`.
 The GitHub release workflow signs the same way when a tag `vX.Y.Z` is pushed, and also
 publishes the signed app bundle (`.aab`) for Google Play. The Play Store steps, and the
@@ -234,7 +233,7 @@ decisions needed before the first public release are in
   - The About and credits screen displays FreeBills publisher and support details.
   - New: add a customer or supplier from the phone's contacts (party form and the
     bill's customer picker) without the contacts permission; About and credits
-    screen with the author's details, the MIT licence, the privacy policy link and
+    screen with publisher and support details, the MIT licence, the privacy policy link and
     the components used.
   - Release: MIT `LICENSE`, privacy policy, the Internet permission declared in the
     manifest (used by Google Play services for the barcode scanner module), and the
