@@ -1,6 +1,6 @@
-# Modern Kallaa Petti (MKP)
+# FreeBills
 
-*கல்லாப்பெட்டி: the shop cash box, made digital.* Repository codename: EasyBill.
+*Simple billing, inventory and accounts for Indian businesses.*
 
 Free, offline-first billing, stock and accounts app for Android, for GST and
 non-GST shops in India. Kotlin + Jetpack Compose + Material 3. All data stays
