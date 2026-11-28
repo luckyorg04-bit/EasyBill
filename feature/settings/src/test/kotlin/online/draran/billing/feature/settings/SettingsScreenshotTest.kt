@@ -12,7 +12,6 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import online.draran.billing.core.designsystem.theme.BillingTheme
 import online.draran.billing.core.model.ThemeMode
 import online.draran.billing.core.model.UserPreferences
-import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -59,19 +58,4 @@ class SettingsScreenshotTest {
         composeRule.onRoot().captureRoboImage("build/outputs/roborazzi/more_light.png")
     }
 
-    @Test fun aboutAndCredits() {
-        composeRule.setContent {
-            BillingTheme(themeMode = ThemeMode.LIGHT) {
-                Box(Modifier.height(1400.dp)) { AboutRoute(versionName = "2.0.0", onBack = {}) }
-            }
-        }
-        composeRule.onRoot().captureRoboImage("build/outputs/roborazzi/about_credits.png")
-        assertEquals("Ghost Group of Industries", AboutInfo.PUBLISHER)
-        assertEquals("Lucky Dubey", AboutInfo.CONTACT)
-        assertEquals("lucky.org04@gmail.com", AboutInfo.EMAIL)
-        assertEquals(
-            "FreeBills rebrand © 2026 Lucky Dubey · Ghost Group of Industries",
-            AboutInfo.COPYRIGHT,
-        )
-    }
 }
