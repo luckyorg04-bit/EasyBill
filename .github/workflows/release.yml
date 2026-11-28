@@ -7,7 +7,7 @@ name: Release APK
 # Repository secrets (Settings > Secrets and variables > Actions):
 #   RELEASE_KEYSTORE_BASE64  base64 of the .jks file (tools/make-release-keystore.sh prints where it is)
 #   RELEASE_STORE_PASSWORD   keystore password
-#   RELEASE_KEY_ALIAS        key alias (freebills)
+#   RELEASE_KEY_ALIAS        existing upload-key alias (kallaapetti; verify your keystore)
 #   RELEASE_KEY_PASSWORD     key password (the same as the store password for a PKCS12 keystore)
 # Repository variable:
 #   EXPECTED_CERT_SHA256     SHA-256 fingerprint of the release certificate, lower case, no colons.
