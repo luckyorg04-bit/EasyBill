@@ -193,10 +193,10 @@ decisions needed before the first public release are in
 ## Licence, privacy and credits
 
 - The app and its source code are released under the **MIT Licence**
-  ([LICENSE](LICENSE)). Copyright © 2026 Dr Aran Castro.
+  ([LICENSE](LICENSE)). The original upstream MIT copyright notice is preserved in LICENSE.
 - **Privacy policy:** [docs/privacy-policy.md](docs/privacy-policy.md). Business data stays on the
   phone; the app has no account, no advertising and no tracking.
-- **Author:** Dr Aran Castro · arancastro17@gmail.com · https://draran.online · +91 74187 42406
+- **Publisher:** Ghost Group of Industries · Lucky Dubey · lucky.org04@gmail.com
 - Inter font: SIL Open Font License 1.1 (`core/designsystem/FONT_LICENSE_Inter.txt`)
 - Phosphor Icons: MIT (`core/designsystem/ICONS_LICENSE_Phosphor.txt`)
 - ZXing (QR codes): Apache 2.0
@@ -324,7 +324,7 @@ decisions needed before the first public release are in
   counter mode with UPI QR, A4 PDF, WhatsApp share, Android and Bluetooth
   thermal printing, payments, expenses, ten reports with PDF/CSV export,
   backup/restore with daily copies, invoice and printer settings, live dashboard.
-- **0.3.1**: Kallaa petti launcher icon.
-- **0.3.0**: Renamed to Modern Kallaa Petti.
+- **0.3.1**: Original upstream launcher icon.
+- **0.3.0**: Original upstream app branding.
 - **0.2.0**: Theme setting and Phosphor duotone icons.
 - **0.1.0**: Project skeleton, design system, dashboard, CI.
