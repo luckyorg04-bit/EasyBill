@@ -1,8 +1,8 @@
-# Modern Kallaa Petti: Privacy Policy
+# FreeBills: Privacy Policy
 
 Effective from 4 October 2026.
 
-Modern Kallaa Petti ("the app") is a free billing, stock and accounts app for
+FreeBills ("the app") is a free billing, stock and accounts app for
 Android, written by Dr Aran Castro. This policy explains what the app does with
 your information. In short: your business data stays on your phone, and the app
 has no account, no server, no advertising and no tracking.
@@ -90,7 +90,7 @@ The app is meant for business owners and is not directed at children.
 
 If the app changes in a way that affects this policy, the policy will be updated
 and the date at the top will change. The current version is always at
-https://github.com/AranCastro/EasyBill/blob/main/docs/privacy-policy.md
+https://github.com/luckyorg04-bit/EasyBill/blob/rebrand/freebills/docs/privacy-policy.md
 
 ## 11. Contact
 
