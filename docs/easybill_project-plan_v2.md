@@ -327,7 +327,7 @@ Because there is no server, data protection is a priority.
    enable "Install unknown apps" once. CI already builds a debug APK on every push.
 3. **Later: Play Store** — US$25 one-time; needs a privacy policy (free on
    GitHub Pages) and a Data Safety form ("no data collected", as the app is
-   offline). The `applicationId` (`online.draran.billing`) is fixed from the
+   offline). The `applicationId` (`com.ghostgroup.freebills`) is fixed from the
    first APK so Play Store users can upgrade from the APK build.
 4. **Name check** — see Section 17. Search the IP India trademark register and
    the Play Store before the first public release.
@@ -380,7 +380,7 @@ Because there is no server, data protection is a priority.
 
 ## 17. Brand
 
-### Name — chosen: **Modern Kallaa Petti (MKP)** (2 October 2026)
+### Name — chosen: **FreeBills (MKP)** (2 October 2026)
 
 *Kallaa petti* (கல்லாப்பெட்டி) is the cash box at a Tamil shop counter; "Modern"
 marks it as the digital version. The full name is used in App info, Settings and
