@@ -41,15 +41,12 @@ import online.draran.billing.core.designsystem.theme.Spacing
 
 /** Who made the app, where to reach them, and what the app is built on. */
 object AboutInfo {
-    const val AUTHOR = "Dr Aran Castro"
-    const val EMAIL = "arancastro17@gmail.com"
-    const val WEBSITE = "https://draran.online"
-    const val WEBSITE_SHOWN = "draran.online"
-    const val PHONE_DIAL = "+917418742406"
-    const val PHONE_SHOWN = "+91 74187 42406"
+    const val PUBLISHER = "Ghost Group of Industries"
+    const val CONTACT = "Lucky Dubey"
+    const val EMAIL = "lucky.org04@gmail.com"
     const val REPOSITORY = "https://github.com/luckyorg04-bit/EasyBill"
     const val PRIVACY_POLICY = "https://github.com/luckyorg04-bit/EasyBill/blob/rebrand/freebills/docs/privacy-policy.md"
-    const val COPYRIGHT = "Copyright © 2026 Dr Aran Castro"
+    const val COPYRIGHT = "FreeBills rebrand © 2026 Lucky Dubey · Ghost Group of Industries"
 
     /** Components the app is built with: name, what it is used for, licence. */
     val CREDITS: List<Triple<String, String, String>> = listOf(
@@ -97,22 +94,24 @@ fun AboutRoute(versionName: String, onBack: () -> Unit) {
                 Text("Free billing, stock and accounts for Indian businesses. Your data stays on your phone.", style = MaterialTheme.typography.bodyMedium, color = ext.onHero.copy(alpha = 0.9f))
             }
 
-            // Credits: the maker
-            SectionLabel("Created by")
+            // Publisher and support contact
+            SectionLabel("Published by")
             SurfaceCard {
                 Column {
                     Column(Modifier.fillMaxWidth().padding(Spacing.lg)) {
                         androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
-                            androidx.compose.foundation.Image(
-                                painter = androidx.compose.ui.res.painterResource(R.drawable.author_photo),
-                                contentDescription = "Photo of ${AboutInfo.AUTHOR}",
-                                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                                modifier = Modifier.size(72.dp).clip(androidx.compose.foundation.shape.CircleShape),
-                            )
+                            androidx.compose.foundation.layout.Box(
+                                modifier = Modifier.size(72.dp)
+                                    .clip(androidx.compose.foundation.shape.CircleShape)
+                                    .background(MaterialTheme.colorScheme.primaryContainer),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text("F", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
+                            }
                             Spacer(Modifier.padding(start = Spacing.md))
                             Column {
-                                Text(AboutInfo.AUTHOR, style = MaterialTheme.typography.titleMedium)
-                                Text("Design and development", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(AboutInfo.PUBLISHER, style = MaterialTheme.typography.titleMedium)
+                                Text("Published by ${AboutInfo.CONTACT}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -120,16 +119,6 @@ fun AboutRoute(versionName: String, onBack: () -> Unit) {
                     ListRow(
                         title = AboutInfo.EMAIL, subtitle = "Email", icon = AppIcons.Share,
                         onClick = { open(context, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${AboutInfo.EMAIL}")).putExtra(Intent.EXTRA_SUBJECT, "FreeBills $versionName")) },
-                    )
-                    HorizontalDivider(Modifier.padding(start = 68.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                    ListRow(
-                        title = AboutInfo.WEBSITE_SHOWN, subtitle = "Website", icon = AppIcons.Home,
-                        onClick = { open(context, Intent(Intent.ACTION_VIEW, Uri.parse(AboutInfo.WEBSITE))) },
-                    )
-                    HorizontalDivider(Modifier.padding(start = 68.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                    ListRow(
-                        title = AboutInfo.PHONE_SHOWN, subtitle = "Phone", icon = AppIcons.Phone,
-                        onClick = { open(context, Intent(Intent.ACTION_DIAL, Uri.parse("tel:${AboutInfo.PHONE_DIAL}"))) },
                     )
                 }
             }
@@ -141,7 +130,7 @@ fun AboutRoute(versionName: String, onBack: () -> Unit) {
                     Text("MIT Licence", style = MaterialTheme.typography.titleSmall)
                     Text(AboutInfo.COPYRIGHT, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
-                        "You may use, copy, change and share this app and its source code, free of charge, as long as the copyright notice and the licence text stay with it.",
+                        "FreeBills is a rebranded edition. The original upstream MIT copyright notice is retained in the source licence; this edition is published by Ghost Group of Industries.",
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     androidx.compose.foundation.layout.Row {
