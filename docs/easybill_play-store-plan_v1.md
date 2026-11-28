@@ -99,7 +99,7 @@ rebuilds every image after a screen changes.
 | Category | | Business |
 | Contact email | | lucky.org04@gmail.com |
 | Website | |  |
-| Privacy policy | public web page, not a PDF | https://github.com/luckyorg04-bit/EasyBill/blob/rebrand/freebills/docs/privacy-policy.md (or a copy on draran.online) |
+| Privacy policy | public web page, not a PDF | https://github.com/luckyorg04-bit/EasyBill/blob/rebrand/freebills/docs/privacy-policy.md |
 
 Table 2. Store listing fields and drafts.
 
