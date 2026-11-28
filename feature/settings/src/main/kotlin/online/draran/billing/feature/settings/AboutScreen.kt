@@ -47,8 +47,8 @@ object AboutInfo {
     const val WEBSITE_SHOWN = "draran.online"
     const val PHONE_DIAL = "+917418742406"
     const val PHONE_SHOWN = "+91 74187 42406"
-    const val REPOSITORY = "https://github.com/AranCastro/EasyBill"
-    const val PRIVACY_POLICY = "https://github.com/AranCastro/EasyBill/blob/main/docs/privacy-policy.md"
+    const val REPOSITORY = "https://github.com/luckyorg04-bit/EasyBill"
+    const val PRIVACY_POLICY = "https://github.com/luckyorg04-bit/EasyBill/blob/rebrand/freebills/docs/privacy-policy.md"
     const val COPYRIGHT = "Copyright © 2026 Dr Aran Castro"
 
     /** Components the app is built with: name, what it is used for, licence. */
@@ -90,8 +90,8 @@ fun AboutRoute(versionName: String, onBack: () -> Unit) {
             Column(
                 Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraLarge).background(ext.heroBrush).padding(Spacing.xl),
             ) {
-                Text("Modern Kallaa Petti", style = MaterialTheme.typography.headlineSmall, color = ext.onHero)
-                Text("கல்லாப்பெட்டி", style = MaterialTheme.typography.titleMedium, color = ext.onHero.copy(alpha = 0.85f))
+                Text("FreeBills", style = MaterialTheme.typography.headlineSmall, color = ext.onHero)
+                Text("Billing, stock and accounts", style = MaterialTheme.typography.titleMedium, color = ext.onHero.copy(alpha = 0.85f))
                 Spacer(Modifier.height(Spacing.sm))
                 Text("Version $versionName", style = MaterialTheme.typography.labelLarge, color = ext.onHero.copy(alpha = 0.85f))
                 Text("Free billing, stock and accounts for Indian businesses. Your data stays on your phone.", style = MaterialTheme.typography.bodyMedium, color = ext.onHero.copy(alpha = 0.9f))
@@ -119,7 +119,7 @@ fun AboutRoute(versionName: String, onBack: () -> Unit) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     ListRow(
                         title = AboutInfo.EMAIL, subtitle = "Email", icon = AppIcons.Share,
-                        onClick = { open(context, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${AboutInfo.EMAIL}")).putExtra(Intent.EXTRA_SUBJECT, "Modern Kallaa Petti $versionName")) },
+                        onClick = { open(context, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${AboutInfo.EMAIL}")).putExtra(Intent.EXTRA_SUBJECT, "FreeBills $versionName")) },
                     )
                     HorizontalDivider(Modifier.padding(start = 68.dp), color = MaterialTheme.colorScheme.outlineVariant)
                     ListRow(
