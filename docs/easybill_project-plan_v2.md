@@ -380,13 +380,13 @@ Because there is no server, data protection is a priority.
 
 ## 17. Brand
 
-### Name — chosen: **FreeBills (MKP)** (2 October 2026)
+### Name — chosen: **FreeBills (FreeBills)** (2 October 2026)
 
-*Kallaa petti* (கல்லாப்பெட்டி) is the cash box at a Tamil shop counter; "Modern"
+*FreeBills* (கல்லாப்பெட்டி) is the cash box at a Tamil shop counter; "FreeBills"
 marks it as the digital version. The full name is used in App info, Settings and
-the store listing; the home-screen label is "Kallaa Petti" because launchers cut
-labels at about 12 characters. The spelling "Kallaa" (long ā, as in கல்லா) keeps
-it apart from existing "Kalla" brands. No app named Kallaa Petti was found in a
+the store listing; the home-screen label is "FreeBills" because launchers cut
+labels at about 12 characters. The spelling "FreeBills" (long ā, as in கல்லா) keeps
+it apart from existing "Kalla" brands. No app named FreeBills was found in a
 web search on 2 October 2026; an IP India trademark search is still required
 before the public release.
 
