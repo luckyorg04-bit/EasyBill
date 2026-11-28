@@ -188,10 +188,10 @@ fun SettingsScreen(
                 SettingsGroup(
                     listOf(
                         SettingEntry(AppIcons.Database, R.string.settings_privacy_policy, R.string.settings_privacy_policy_summary, {
-                            uriHandler.openUri("https://github.com/luckyorg04-bit/EasyBill/blob/main/docs/privacy-policy.md")
+                            uriHandler.openUri("https://luckyorg04-bit.github.io/EasyBill/privacy-policy.html")
                         }),
                         SettingEntry(AppIcons.NotePencil, R.string.settings_terms, R.string.settings_terms_summary, {
-                            uriHandler.openUri("https://github.com/luckyorg04-bit/EasyBill/blob/main/docs/terms-and-conditions.md")
+                            uriHandler.openUri("https://luckyorg04-bit.github.io/EasyBill/terms-and-conditions.html")
                         }),
                     ),
                 )
