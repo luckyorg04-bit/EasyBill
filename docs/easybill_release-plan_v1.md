@@ -44,7 +44,7 @@ On Windows use PowerShell and Git for Windows. The code is already on the `main`
    builds, signs, verifies the certificate against `EXPECTED_CERT_SHA256`, creates the tag `v2.0.0`
    and publishes the release with the APK, a checksum file and the mapping file.
 7. **Check the download.** On the release page, download the APK and `.sha256`; in PowerShell
-   `Get-FileHash .\ModernKallaaPetti-v2.0.0.apk -Algorithm SHA256` must match the `.sha256` file.
+   `Get-FileHash .\FreeBills-v2.0.0.apk -Algorithm SHA256` must match the `.sha256` file.
 8. **Move existing test phones once** (section 1 below): back up, uninstall the test APK, install the
    release APK, restore. After this, updates install over the app and keep the data.
 9. **Afterwards:** note the release in your records; keep the key copies and every release's mapping
@@ -157,7 +157,7 @@ the end of the step.
    `main`, then `git tag v2.0.0` and `git push origin v2.0.0`.
 7. When the workflow finishes, download the APK and the checksum from the release
    page, and check them on your computer:
-   `sha256sum -c ModernKallaaPetti-v2.0.0.apk.sha256`.
+   `sha256sum -c FreeBills-v2.0.0.apk.sha256`.
 8. Tell existing test users to follow section 1 once.
 9. Keep every release's mapping file and the key backups.
 
