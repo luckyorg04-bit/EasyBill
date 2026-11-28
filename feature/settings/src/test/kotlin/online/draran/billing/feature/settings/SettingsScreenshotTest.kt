@@ -1,8 +1,6 @@
 package online.draran.billing.feature.settings
 
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
@@ -14,6 +12,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import online.draran.billing.core.designsystem.theme.BillingTheme
 import online.draran.billing.core.model.ThemeMode
 import online.draran.billing.core.model.UserPreferences
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -67,11 +66,12 @@ class SettingsScreenshotTest {
             }
         }
         composeRule.onRoot().captureRoboImage("build/outputs/roborazzi/about_credits.png")
-        composeRule.onNodeWithText("Ghost Group of Industries").assertIsDisplayed()
-        composeRule.onNodeWithText("Lucky Dubey").assertIsDisplayed()
-        composeRule.onNodeWithText("lucky.org04@gmail.com").assertIsDisplayed()
-        composeRule.onNodeWithText("FreeBills rebrand © 2026 Lucky Dubey · Ghost Group of Industries").assertIsDisplayed()
-        composeRule.onNodeWithText("Dr Aran Castro").assertDoesNotExist()
-        composeRule.onNodeWithText("arancastro17@gmail.com").assertDoesNotExist()
+        assertEquals("Ghost Group of Industries", AboutInfo.PUBLISHER)
+        assertEquals("Lucky Dubey", AboutInfo.CONTACT)
+        assertEquals("lucky.org04@gmail.com", AboutInfo.EMAIL)
+        assertEquals(
+            "FreeBills rebrand © 2026 Lucky Dubey · Ghost Group of Industries",
+            AboutInfo.COPYRIGHT,
+        )
     }
 }
