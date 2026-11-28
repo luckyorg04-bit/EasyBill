@@ -2,6 +2,7 @@ package online.draran.billing.feature.settings
 
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertDoesNotExist
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.Modifier
@@ -66,9 +67,11 @@ class SettingsScreenshotTest {
             }
         }
         composeRule.onRoot().captureRoboImage("build/outputs/roborazzi/about_credits.png")
-        composeRule.onNodeWithText("Dr Aran Castro").assertIsDisplayed()
-        composeRule.onNodeWithText("arancastro17@gmail.com").assertIsDisplayed()
-        composeRule.onNodeWithText("draran.online").assertIsDisplayed()
-        composeRule.onNodeWithText("+91 74187 42406").assertIsDisplayed()
+        composeRule.onNodeWithText("Ghost Group of Industries").assertIsDisplayed()
+        composeRule.onNodeWithText("Lucky Dubey").assertIsDisplayed()
+        composeRule.onNodeWithText("lucky.org04@gmail.com").assertIsDisplayed()
+        composeRule.onNodeWithText("FreeBills rebrand © 2026 Lucky Dubey · Ghost Group of Industries").assertIsDisplayed()
+        composeRule.onNodeWithText("Dr Aran Castro").assertDoesNotExist()
+        composeRule.onNodeWithText("arancastro17@gmail.com").assertDoesNotExist()
     }
 }
