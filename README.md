@@ -26,8 +26,12 @@ authorised signature and industry modes for service businesses
 |---|---|---|---|
 | ![](docs/screenshots/app/business_type.png) | ![](docs/screenshots/app/signatory.png) | ![](docs/screenshots/app/salon_bill_editor.png) | ![](docs/screenshots/app/fee_receipt.png) |
 
-## Changelog\n\n- **2.2.2**: Maintenance release with a new Play Store version code (20202) for the next production submission. No advertising SDKs or ads added.
-- **2.2.1**: Updated privacy disclosures and terms; added direct Privacy Policy and Terms links in Settings. No advertising SDKs or ads added.\n\n## Features
+## Changelog
+
+- **2.2.2**: Maintenance release with a new Play Store version code (20202) for the next production submission. No advertising SDKs or ads added.
+- **2.2.1**: Updated privacy disclosures and terms; added direct Privacy Policy and Terms links in Settings. No advertising SDKs or ads added.
+
+## Features
 
 **Industry modes** (v1.1)
 - Seven business types: Shop / Retail, School / Coaching / Training,
