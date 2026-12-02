@@ -39,6 +39,7 @@ import androidx.navigation.toRoute
 import online.draran.billing.R
 import online.draran.billing.BuildConfig
 import online.draran.billing.ui.FreeBillsBannerAd
+import online.draran.billing.ui.FreeBillsSubscriptionDialog
 import online.draran.billing.core.designsystem.component.AppFab
 import online.draran.billing.core.designsystem.icon.AppIcons
 import online.draran.billing.core.model.CapitalKind
@@ -126,6 +127,9 @@ fun BillingApp(
     onToggleTheme: () -> Unit,
     versionName: String,
     businessType: BusinessType = BusinessType.RETAIL,
+    onSignOut: () -> Unit = {},
+    privacyOptionsRequired: Boolean = false,
+    onPrivacyOptions: () -> Unit = {},
 ) {
     val nav = rememberNavController()
     val backStackEntry by nav.currentBackStackEntryAsState()
@@ -133,6 +137,7 @@ fun BillingApp(
         backStackEntry?.destination?.hierarchy?.any { it.hasRoute(tab.routeClass) } == true
     }
     var partiesTabType by remember { mutableStateOf(PartyType.CUSTOMER) }
+    var showSubscription by remember { mutableStateOf(false) }
 
     fun newBill(type: DocType, partyId: Long = 0) = nav.go(NavInvoiceEditor(type.name, partyId = partyId))
     fun openInvoice(id: Long) = nav.go(NavInvoiceDetail(id))
@@ -212,6 +217,7 @@ fun BillingApp(
                     contentPadding = innerPadding,
                     isDarkTheme = isDarkTheme,
                     onToggleTheme = onToggleTheme,
+                    onSubscription = { showSubscription = true },
                     onNavigate = { d ->
                         when (d) {
                             DashboardDestination.NEW_SALE -> newBill(DocType.SALE)
@@ -435,6 +441,9 @@ fun BillingApp(
                     onInvoiceSettings = { nav.go(NavInvoiceSettings) },
                     onPrinter = { nav.go(NavPrinter) },
                     onBackup = { nav.go(NavBackup) },
+                    onSignOut = onSignOut,
+                    privacyOptionsRequired = privacyOptionsRequired,
+                    onPrivacyOptions = onPrivacyOptions,
                 )
             }
             composable<NavBusinessProfile> { BusinessProfileRoute(onBack = { nav.back() }) }
@@ -442,6 +451,7 @@ fun BillingApp(
             composable<NavPrinter> { PrinterSettingsRoute(onBack = { nav.back() }) }
             composable<NavBackup> { BackupRoute(onBack = { nav.back() }) }
         }
+        if (showSubscription) FreeBillsSubscriptionDialog(onDismiss = { showSubscription = false })
     }
 }
 
