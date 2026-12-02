@@ -9,7 +9,7 @@ are stored locally and remain usable offline after sign-in; cloud backup and
 restore require internet access. The free version may show ads, and optional
 Google Play subscriptions may provide an ad-free experience.
 
-**Status: v2.2.4.** Feature-complete for daily shop use (Phases 1–3 of the
+**Status: v2.2.5.** Feature-complete for daily shop use (Phases 1–3 of the
 [project plan](docs/easybill_project-plan_v2.md)), plus business logo,
 authorised signature and industry modes for service businesses
 ([plan](docs/easybill_industry-plan_v1.md)). User guide:
@@ -29,6 +29,7 @@ authorised signature and industry modes for service businesses
 
 ## Changelog
 
+- **2.2.5**: FreeBills package ID aligned with the Play Console listing, updated Firebase Android registration, safer Supabase missing-backup detection, and refreshed legal package references.
 - **2.2.4**: Firebase email/password account access, account-scoped Supabase backup/restore for the business database and associated files, improved account isolation and restore safeguards, Google Play subscription UI, and updated privacy disclosures.
 - **2.2.2**: Maintenance release with a new Play Store version code for the next production submission.
 - **2.2.1**: Updated privacy disclosures and terms; added direct Privacy Policy and Terms links in Settings.
