@@ -248,7 +248,7 @@ fun InvoiceDetailRoute(
         ConfirmDialog(
             "Delete ${inv.number}?",
             "This updates stock and the party balance, and removes any payment recorded on this bill. You cannot undo it.",
-            "Delete", onConfirm = { viewModel.delete(onBack) }, onDismiss = { confirmDelete = false }, destructive = true,
+            "Delete", onConfirm = { viewModel.delete(context, onBack) }, onDismiss = { confirmDelete = false }, destructive = true,
         )
     }
 }
