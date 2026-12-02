@@ -1,7 +1,7 @@
 # FreeBills account deletion procedure (support runbook)
 
 **App:** FreeBills for Android  
-**Package:** `com.ghostgroup.freebills`  
+**Package:** `com.ghostgroup.freebills2`  
 **Publisher:** Ghost Group of Industries  
 **Support:** lucky.org04@gmail.com
 
