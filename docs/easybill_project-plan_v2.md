@@ -329,7 +329,7 @@ Because there is no server, data protection is a priority.
    enable "Install unknown apps" once. CI already builds a debug APK on every push.
 3. **Later: Play Store** — US$25 one-time; needs a privacy policy (free on
    GitHub Pages) and a Data Safety form ("no data collected", as the app is
-   offline). The `applicationId` (`com.ghostgroup.freebills`) is fixed from the
+   offline). The `applicationId` (`com.ghostgroup.freebills2`) is fixed from the
    first APK so Play Store users can upgrade from the APK build.
 4. **Name check** — see Section 17. Search the IP India trademark register and
    the Play Store before the first public release.
