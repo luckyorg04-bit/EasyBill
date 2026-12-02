@@ -1,8 +1,8 @@
-# FreeBills — Google Play release checklist (2.2.4)
+# FreeBills — Google Play release checklist (2.2.5)
 
 **Last reviewed:** 1 December 2026  
-**Package:** `com.ghostgroup.freebills`  
-**Version:** `2.2.4` · **versionCode:** `20204`  
+**Package:** `com.ghostgroup.freebills2`  
+**Version:** `2.2.5` · **versionCode:** `20205`  
 **Publisher:** Ghost Group of Industries
 
 This document replaces the original offline-only Play release plan. FreeBills now uses Firebase Authentication, private Supabase Storage backups, AdMob and Google Play Billing. Do not submit the old Data safety answers or old store description.
@@ -30,7 +30,7 @@ The current listing content is in `fastlane/metadata/android/en-IN/`:
 - `title.txt`
 - `short_description.txt`
 - `full_description.txt`
-- `changelogs/20204.txt`
+- `changelogs/20205.txt`
 
 Review the screenshots and graphics before upload. The current text discloses account sign-in, private cloud backups, ads and optional subscriptions. Do not restore the old wording that claimed there was no account, no advertising or no network transfer.
 
@@ -95,7 +95,7 @@ Account deletion is request-based:
 - [ ] Download the signed release APK and AAB from the same successful run.
 - [ ] Verify both signatures against `EXPECTED_CERT_SHA256`.
 - [ ] Confirm the AAB's upload certificate and Play App Signing certificate in Play Console.
-- [ ] Confirm package name `com.ghostgroup.freebills`, version `2.2.4`, versionCode `20204`.
+- [ ] Confirm package name `com.ghostgroup.freebills2`, version `2.2.5`, versionCode `20205`.
 - [ ] Verify the privacy-policy and account-deletion URLs are publicly reachable.
 - [ ] Configure GDPR and applicable US-state privacy messages in AdMob Privacy & messaging; test UMP consent and the privacy-options entry point.
 - [ ] Update the Play Console Data safety form and app-access instructions.
