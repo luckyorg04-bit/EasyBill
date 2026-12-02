@@ -45,3 +45,9 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.androidx.room.testing)
 }
+
+// Robolectric's default repo1.maven.org endpoint was rate-limiting CI (HTTP 429).
+// Use Maven Central's canonical hostname for its Android SDK test artifacts.
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+}
