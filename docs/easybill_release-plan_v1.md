@@ -1,10 +1,10 @@
-# FreeBills — Release runbook (2.2.4)
+# FreeBills — Release runbook (2.2.5)
 
 **Last reviewed:** 1 December 2026  
-**Package:** `com.ghostgroup.freebills`  
-**Version:** `2.2.4` · **versionCode:** `20204`  
+**Package:** `com.ghostgroup.freebills2`  
+**Version:** `2.2.5` · **versionCode:** `20205`  
 **Release branch:** `release/freebills-2.2.3`  
-**Integrated work branch:** `feature/freebills-supabase-sync`
+**Integrated work branch:** `release/freebills-2.2.3`
 
 This runbook replaces the original pre-authentication release instructions. The app now uses Firebase email/password authentication, account-scoped Supabase Storage backup/restore, AdMob and Google Play Billing.
 
@@ -55,7 +55,7 @@ Do not merge the integrated PR into the release branch and do not call the build
 - [ ] Lint passes.
 - [ ] Only signed release APK and AAB artifacts are uploaded.
 - [ ] No debug APK is delivered.
-- [ ] Final package/version are `com.ghostgroup.freebills`, `2.2.4`, code `20204`.
+- [ ] Final package/version are `com.ghostgroup.freebills2`, `2.2.5`, code `20205`.
 
 ## 4. Supabase and account isolation
 
@@ -126,7 +126,7 @@ Updated repository files:
 - `.github/workflows/deploy-legal-pages.yml`
 - `fastlane/metadata/android/en-IN/full_description.txt`
 - `fastlane/metadata/android/en-IN/short_description.txt`
-- `fastlane/metadata/android/en-IN/changelogs/20204.txt`
+- `fastlane/metadata/android/en-IN/changelogs/20205.txt`
 
 The configured public URLs are:
 - Privacy: `https://luckyorg04-bit.github.io/EasyBill/docs/legal/privacy-policy.html`
