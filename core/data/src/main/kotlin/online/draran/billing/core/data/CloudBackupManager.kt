@@ -20,6 +20,13 @@ import javax.inject.Singleton
 
 internal enum class CloudSyncAction { RESTORE_ACCOUNT, UPLOAD_LOCAL, RESTORE_REMOTE, REFRESH_DAILY }
 
+/** True only for Supabase Storage's explicit missing-key error response. */
+internal fun isMissingObjectError(body: String): Boolean {
+    val compact = body.replace("\\s".toRegex(), "")
+    return compact.contains("\"code\":\"NoSuchKey\"") &&
+        compact.contains("\"error\":\"not_found\"")
+}
+
 /** Account ownership always outranks file timestamps; never upload the previous user's local DB. */
 internal fun cloudSyncAction(
     accountChanged: Boolean,
