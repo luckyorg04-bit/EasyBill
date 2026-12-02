@@ -99,7 +99,11 @@ class InvoiceDetailViewModel @Inject constructor(
         val inv = invoice.value ?: return null
         val b = business.value
         return withContext(Dispatchers.IO) {
-            File(Sharing.sharedDir(context), Sharing.safeName("${inv.type.shortTitle}_${inv.number}") + ".pdf").also { pdf(context, inv, b).writeTo(it) }
+            // Keep the generated invoice PDF in app-private files so it is included
+            // in account-scoped Supabase ZIP backups and survives cache cleanup.
+            val directory = File(context.filesDir, "invoice-pdfs").apply { mkdirs() }
+            File(directory, Sharing.safeName("${inv.type.shortTitle}_${inv.number}") + ".pdf")
+                .also { pdf(context, inv, b).writeTo(it) }
         }
     }
 
