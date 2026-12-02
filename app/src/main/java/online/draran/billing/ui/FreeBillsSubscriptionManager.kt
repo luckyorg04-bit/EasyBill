@@ -50,6 +50,7 @@ object FreeBillsSubscriptionManager {
     fun initialize(context: Context) {
         if (billingClient != null) return
         val client = BillingClient.newBuilder(context.applicationContext)
+            .enableAutoServiceReconnection()
             .setListener { result, purchases ->
                 if (result.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
                     processPurchases(purchases)
@@ -88,8 +89,9 @@ object FreeBillsSubscriptionManager {
                 .build()
         }
         val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
-        client.queryProductDetailsAsync(params) { result, details ->
+        client.queryProductDetailsAsync(params) { result, detailsResult ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                val details = detailsResult.productDetailsList
                 _products.value = details
                 _message.value = if (details.isEmpty()) {
                     "Subscription products are not available in Google Play yet."
