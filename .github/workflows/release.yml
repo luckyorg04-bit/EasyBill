@@ -108,7 +108,7 @@ jobs:
           echo "Keystore opens and holds the alias."
 
       - name: Tests and lint
-        run: ./gradlew testDebugUnitTest :core:model:test :core:common:test lintDebug
+        run: ./gradlew testDebugUnitTest :core:model:test :core:common:test :core:data:test :core:database:test :core:datastore:test :core:print:test :feature:dashboard:test :feature:reports:test :feature:settings:test lintDebug
 
       - name: Build release APK and app bundle
         run: ./gradlew :app:assembleRelease :app:bundleRelease
