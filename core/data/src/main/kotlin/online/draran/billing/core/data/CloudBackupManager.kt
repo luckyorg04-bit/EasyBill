@@ -307,18 +307,32 @@ class CloudBackupManager @Inject constructor(
             setRequestProperty("Authorization", "Bearer $token")
         }
         val status = connection.responseCode
-        // Supabase Storage returns HTTP 400 for a missing object on HEAD, with the
-        // structured NoSuchKey/not_found body. Do not treat other 400 responses
-        // (for example an invalid JWT) as an empty backup.
-        val normalizedStatus = if (status == 400) {
-            val errorBody = runCatching {
-                connection.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
-            }.getOrDefault("")
-            if (errorBody.contains("\"NoSuchKey\"") && errorBody.contains("\"not_found\"")) 404 else status
-        } else {
-            status
-        }
+        // Supabase Storage reports a missing object as HTTP 400 for HEAD, but HEAD
+        // has no response body. Confirm that specific case with GET; never treat an
+        // auth/permission/other 400 as an empty account backup.
+        val normalizedStatus = if (status == 400 && isConfirmedMissingObject(url, token)) 404 else status
         return HeadResponse(normalizedStatus, connection)
+    }
+
+    private fun isConfirmedMissingObject(url: String, token: String): Boolean {
+        val probe = runCatching {
+            (URL(url).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = TIMEOUT_MS
+                readTimeout = TIMEOUT_MS
+                setRequestProperty("apikey", PUBLISHABLE_KEY)
+                setRequestProperty("Authorization", "Bearer $token")
+            }
+        }.getOrNull() ?: return false
+        return try {
+            if (probe.responseCode != 400) return false
+            val body = probe.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
+            isMissingObjectError(body)
+        } catch (_: Exception) {
+            false
+        } finally {
+            probe.disconnect()
+        }
     }
 
     private fun objectUrl(path: String) = "$SUPABASE_URL/storage/v1/object/$BUCKET/$path"
