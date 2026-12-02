@@ -160,10 +160,16 @@ class InvoiceDetailViewModel @Inject constructor(
         return true
     }
 
-    fun delete(onDone: () -> Unit) {
+    fun delete(context: Context, onDone: () -> Unit) {
         val inv = invoice.value ?: return
         viewModelScope.launch {
             invoices.delete(inv.id)
+            withContext(Dispatchers.IO) {
+                File(
+                    context.filesDir,
+                    "invoice-pdfs/${Sharing.safeName("${inv.type.shortTitle}_${inv.number}")}.pdf",
+                ).delete()
+            }
             onDone()
         }
     }
