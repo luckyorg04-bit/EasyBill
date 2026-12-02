@@ -4,6 +4,22 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class CloudSyncDecisionTest {
+    @Test
+    fun onlySupabaseNoSuchKeyNotFoundResponseMeansMissingObject() {
+        assertEquals(
+            true,
+            isMissingObjectError("""{"httpStatusCode":404,"userStatusCode":400,"code":"NoSuchKey","error":"not_found"}"""),
+        )
+        assertEquals(
+            false,
+            isMissingObjectError("""{"message":"Invalid JWT"}"""),
+        )
+        assertEquals(
+            false,
+            isMissingObjectError("""{"code":"AccessDenied","error":"unauthorized"}"""),
+        )
+    }
+
 
     @Test
     fun accountSwitchAlwaysRestoresTheSelectedAccountBeforeConsideringLocalTimestamps() {
