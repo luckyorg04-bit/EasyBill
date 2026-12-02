@@ -2,7 +2,7 @@
 
 **Effective date:** 1 December 2026  
 **App:** FreeBills for Android  
-**Package:** `com.ghostgroup.freebills`  
+**Package:** `com.ghostgroup.freebills2`  
 **Publisher:** Ghost Group of Industries  
 **Contact:** lucky.org04@gmail.com
 
