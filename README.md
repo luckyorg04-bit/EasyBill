@@ -163,7 +163,7 @@ App journey tests use Robolectric and save screenshots to
 ### Release signing
 
 **Use the existing Play upload keystore already associated with
-`com.ghostgroup.freebills`. Do not generate, replace, or rotate the key.**
+`com.ghostgroup.freebills2`. Do not generate, replace, or rotate the key.**
 Keep the keystore outside the repository and configure these GitHub Actions
 secrets: `RELEASE_KEYSTORE_BASE64`, `RELEASE_KEY_ALIAS`,
 `RELEASE_STORE_PASSWORD`, and `RELEASE_KEY_PASSWORD`. Set the repository
