@@ -20,7 +20,7 @@ concurrency:
 jobs:
   deploy:
     environment:
-      name: github-pages
+      name: freebills-legal-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
     steps:
@@ -43,3 +43,5 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: freebills-legal-pages
