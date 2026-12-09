@@ -152,8 +152,13 @@ object FreeBillsSubscriptionManager {
                 it.products.any { product -> plans.any { plan -> plan.productId == product } }
         }
         _isPremium.value = owned.isNotEmpty()
-        if (owned.isNotEmpty()) _message.value = "Premium active. Ads are disabled."
-        else _message.value = "No active ad-free subscription."
+        if (owned.isNotEmpty()) {
+            // Stop the preloader immediately when a paid entitlement is detected.
+            FreeBillsInterstitialAds.stop()
+            _message.value = "Premium active. Ads are disabled."
+        } else {
+            _message.value = "No active ad-free subscription."
+        }
 
         owned.filterNot { it.isAcknowledged }.forEach { purchase ->
             val params = AcknowledgePurchaseParams.newBuilder()
