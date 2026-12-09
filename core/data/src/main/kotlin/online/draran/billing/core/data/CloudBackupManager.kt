@@ -58,7 +58,7 @@ class CloudBackupManager @Inject constructor(
             prefs.getString("pending_restore_uid", null) == null &&
             !prefs.getBoolean("pending_account_switch", false)
 
-    suspend fun sync(): Boolean = mutex.withLock {
+    suspend fun sync(allowRestore: Boolean = true): Boolean = mutex.withLock {
         withContext(Dispatchers.IO) {
             val user = FirebaseAuth.getInstance().currentUser ?: return@withContext false
             val token = runCatching { Tasks.await(user.getIdToken(false)).token }.getOrNull()
@@ -71,6 +71,8 @@ class CloudBackupManager @Inject constructor(
             val accountChanged = (previousUid != null && previousUid != uid) ||
                 pendingAccountSwitch || (pendingRestoreUid != null && pendingRestoreUid != uid)
             val restorePending = pendingRestoreUid == uid && !pendingAccountSwitch
+            // Background sync must never replace the live database or restart the app.
+            if (!allowRestore && (accountChanged || restorePending)) return@withContext false
             if (accountChanged && !pendingAccountSwitch && previousUid != null &&
                 runCatching { businessRepository.get().onboarded }.getOrDefault(false)
             ) {
@@ -162,6 +164,7 @@ class CloudBackupManager @Inject constructor(
                         val remoteIsNewer = !onboarded || (remoteStamp > 0L && remoteStamp > localStamp + 2_000L)
                         when (cloudSyncAction(accountChanged, restorePending, localIsNewer, onboarded, remoteIsNewer)) {
                             CloudSyncAction.RESTORE_ACCOUNT -> {
+                                if (!allowRestore) return@withContext false
                                 val downloaded = download(latestUrl, token) ?: return@withContext false
                                 try {
                                     // The previous account's local auto-backups must not remain
@@ -193,6 +196,7 @@ class CloudBackupManager @Inject constructor(
                                 uploaded
                             }
                             CloudSyncAction.RESTORE_REMOTE -> {
+                                if (!allowRestore) return@withContext false
                                 if (!restorePending && !prefs.edit()
                                         .putString("pending_restore_uid", uid)
                                         .putBoolean("pending_account_switch", false)
