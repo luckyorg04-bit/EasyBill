@@ -24,10 +24,11 @@ object FreeBillsInterstitialAds {
 
     @Synchronized
     fun stop() {
+        // Always destroy both unit IDs, even if the local ready flag is stale.
+        runCatching { InterstitialAdPreloader.destroy(PRODUCTION_UNIT) }
+        runCatching { InterstitialAdPreloader.destroy(TEST_UNIT) }
         if (ready) {
             // The Next Gen SDK preloader continues loading until explicitly destroyed.
-            InterstitialAdPreloader.destroy(PRODUCTION_UNIT)
-            InterstitialAdPreloader.destroy(TEST_UNIT)
             ready = false
         }
     }
