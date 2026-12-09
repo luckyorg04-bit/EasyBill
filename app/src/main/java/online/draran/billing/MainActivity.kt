@@ -118,7 +118,7 @@ class MainActivity : FragmentActivity() {
                             "FreeBills could not connect to Firebase. Check the app configuration and try again.",
                             color = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         )
-                        signedIn && !viewModel.cloudReady -> CloudStartupScreen(
+                        signedIn && !isHiltTestApplication && !viewModel.cloudReady -> CloudStartupScreen(
                             failed = viewModel.cloudSyncFailed,
                             onRetry = viewModel::retryCloudBackup,
                         )
