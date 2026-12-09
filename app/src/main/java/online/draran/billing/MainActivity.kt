@@ -55,7 +55,7 @@ class MainActivity : FragmentActivity() {
 
         // Keep the splash until the saved theme is loaded, so the app never flashes the wrong theme.
         // Also wait for the app lock setting, so a locked app never shows its data first.
-        splash.setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading || viewModel.unlocked == null }
+        splash.setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading || viewModel.unlocked == null } // Only local preferences/app-lock readiness; cloud sync never holds the splash.
 
         setContent {
             // Hilt's JVM test application intentionally has no Firebase default app. Bypass only
@@ -118,7 +118,7 @@ class MainActivity : FragmentActivity() {
                             "FreeBills could not connect to Firebase. Check the app configuration and try again.",
                             color = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         )
-                        signedIn && (isHiltTestApplication || viewModel.cloudReady) -> BillingApp(
+                        signedIn -> BillingApp(
                             onboarded = ready.onboarded,
                             businessType = ready.businessType,
                             isDarkTheme = dark,
@@ -132,20 +132,6 @@ class MainActivity : FragmentActivity() {
                             privacyOptionsRequired = privacyOptionsRequired,
                             onPrivacyOptions = { FreeBillsConsentManager.showPrivacyOptions(this@MainActivity) },
                         )
-                        signedIn && viewModel.cloudSyncFailed -> androidx.compose.foundation.layout.Column(
-                            Modifier.fillMaxSize().padding(24.dp),
-                            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-                            verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-                        ) {
-                            androidx.compose.material3.Text("Connect to the internet to verify and restore your cloud backup. Your existing data will not be replaced until verification succeeds.")
-                            androidx.compose.foundation.layout.Spacer(Modifier.height(16.dp))
-                            androidx.compose.material3.Button(onClick = { viewModel.retryCloudBackup() }) {
-                                androidx.compose.material3.Text("Retry")
-                            }
-                        }
-                        signedIn -> Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) {
-                            androidx.compose.material3.CircularProgressIndicator()
-                        }
                         else -> FreeBillsAuthFlow(onAuthenticated = { signedIn = auth?.currentUser != null })
                     }
                 }
