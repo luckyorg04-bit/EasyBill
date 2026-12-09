@@ -118,6 +118,10 @@ class MainActivity : FragmentActivity() {
                             "FreeBills could not connect to Firebase. Check the app configuration and try again.",
                             color = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         )
+                        signedIn && !viewModel.cloudReady -> CloudStartupScreen(
+                            failed = viewModel.cloudSyncFailed,
+                            onRetry = viewModel::retryCloudBackup,
+                        )
                         signedIn -> BillingApp(
                             onboarded = ready.onboarded,
                             businessType = ready.businessType,
@@ -168,5 +172,29 @@ class MainActivity : FragmentActivity() {
         // Same defaults as androidx.activity for 3-button navigation bars
         val LIGHT_SCRIM = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
         val DARK_SCRIM = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+    }
+}
+
+
+@Composable
+private fun CloudStartupScreen(failed: Boolean, onRetry: () -> Unit) {
+    androidx.compose.material3.Surface(Modifier.fillMaxSize(), color = androidx.compose.material3.MaterialTheme.colorScheme.background) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier.fillMaxSize().padding(32.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+        ) {
+            if (failed) {
+                androidx.compose.material3.Text("Couldn't verify your cloud backup", style = androidx.compose.material3.MaterialTheme.typography.titleLarge)
+                androidx.compose.foundation.layout.Spacer(Modifier.height(12.dp))
+                androidx.compose.material3.Text("Check your internet connection and retry before opening this account on this device.", color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
+                androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
+                androidx.compose.material3.Button(onClick = onRetry) { androidx.compose.material3.Text("Retry cloud verification") }
+            } else {
+                androidx.compose.material3.CircularProgressIndicator()
+                androidx.compose.foundation.layout.Spacer(Modifier.height(16.dp))
+                androidx.compose.material3.Text("Securing your business data…")
+            }
+        }
     }
 }
