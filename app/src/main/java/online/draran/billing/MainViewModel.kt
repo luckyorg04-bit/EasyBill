@@ -126,7 +126,7 @@ class MainViewModel @Inject constructor(
                 val signedIn = runCatching { FirebaseAuth.getInstance().currentUser != null }.getOrDefault(false)
                 if (cloudReady && signedIn && businessRepository.get().onboarded) {
                     // A failed upload leaves the local Room database untouched; the hourly pass retries it.
-                    runCatching { cloudBackupManager.sync() }
+                    runCatching { cloudBackupManager.sync(allowRestore = false) }
                 }
             }
         }
@@ -136,7 +136,7 @@ class MainViewModel @Inject constructor(
             while (true) {
                 if (businessRepository.get().onboarded) {
                     runCatching { backupManager.autoBackupIfDue() }
-                    runCatching { cloudBackupManager.sync() }
+                    runCatching { cloudBackupManager.sync(allowRestore = false) }
                 }
                 delay(BACKUP_CHECK_MS)
             }
