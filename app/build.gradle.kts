@@ -24,8 +24,8 @@ android {
         applicationId = "com.ghostgroup.freebills2"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20206
-        versionName = "2.2.6"
+        versionCode = 20207
+        versionName = "2.2.7"
     }
 
     signingConfigs {
