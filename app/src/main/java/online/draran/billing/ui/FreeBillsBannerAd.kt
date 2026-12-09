@@ -29,6 +29,7 @@ fun FreeBillsBannerAd(modifier: Modifier = Modifier) {
     val canRequestAds by FreeBillsConsentManager.canRequestAds.collectAsState()
     val isPremium by FreeBillsSubscriptionManager.isPremium.collectAsState()
     val entitlementLoaded by FreeBillsSubscriptionManager.entitlementLoaded.collectAsState()
+    // Fail closed: never create or retain a banner until entitlement is verified.
     if (!canRequestAds || !entitlementLoaded || isPremium) return
     val adView = remember(context) { AdView(context) }
     val adUnitId = if (BuildConfig.DEBUG) {
@@ -37,7 +38,7 @@ fun FreeBillsBannerAd(modifier: Modifier = Modifier) {
         "ca-app-pub-2409245129826558/2449804321"
     }
 
-    LaunchedEffect(adView, adUnitId, adsInitialized, canRequestAds) {
+    LaunchedEffect(adView, adUnitId, adsInitialized, canRequestAds, entitlementLoaded, isPremium) {
         if (!isPreview && canRequestAds && adsInitialized) {
             val density = context.resources.displayMetrics.density
             val widthDp = (context.resources.displayMetrics.widthPixels / density).toInt()
