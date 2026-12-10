@@ -7,20 +7,21 @@ import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdPr
 import com.google.android.libraries.ads.mobile.sdk.common.PreloadConfiguration
 
 /**
- * Interstitials are only considered after a completed invoice save.
- * Frequency is deliberately capped to avoid interrupting routine work.
+ * Test interstitials are shown only after a completed invoice save, at a capped natural break.
+ * Never force a full-screen ad after every tap or form interaction.
  */
 object FreeBillsInterstitialAds {
     private const val PRODUCTION_UNIT = "ca-app-pub-2409245129826558/1464025715"
     private const val TEST_UNIT = "ca-app-pub-3940256099942544/1033173712"
-    private const val SAVE_INTERVAL = 3
-    private const val MIN_INTERVAL_MS = 120_000L
+    private const val SAVE_INTERVAL = 2
+    private const val MIN_INTERVAL_MS = 60_000L
 
     @Volatile private var ready = false
     private var successfulSaves = 0
     private var lastShownAt = 0L
 
-    private fun adUnitId(debug: Boolean) = if (debug) TEST_UNIT else PRODUCTION_UNIT
+    // Release QA builds deliberately use Google's test inventory. Restore PRODUCTION_UNIT before publishing.
+    private fun adUnitId(debug: Boolean) = TEST_UNIT
 
     @Synchronized
     fun stop() {
