@@ -2,7 +2,6 @@ package online.draran.billing.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentSize
-import online.draran.billing.BuildConfig
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -31,8 +30,9 @@ fun FreeBillsBannerAd(modifier: Modifier = Modifier) {
     // Fail closed: never create or retain a banner until entitlement is verified.
     if (!canRequestAds || !entitlementLoaded || isPremium) return
     val adView = remember(context) { AdView(context) }
-    // Debug builds use Google test inventory; signed release builds use the FreeBills production unit.
-    val adUnitId = if (BuildConfig.DEBUG) "ca-app-pub-3940256099942544/9214589741" else "ca-app-pub-2409245129826558/2449804321"
+    // Google test banner inventory is intentionally used in this QA build.
+    // Replace with the production unit before public Play release.
+    val adUnitId = "ca-app-pub-3940256099942544/9214589741"
 
     LaunchedEffect(adView, adUnitId, adsInitialized, canRequestAds, entitlementLoaded, isPremium) {
         if (!isPreview && canRequestAds && adsInitialized) {

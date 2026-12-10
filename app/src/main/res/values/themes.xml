@@ -4,11 +4,10 @@
         <item name="android:windowBackground">@color/splash_background</item>
     </style>
 
-    <!-- Shown by the SplashScreen API while the app starts -->
+    <!-- Use the original square FreeBills artwork on the first frame, before Compose starts. -->
     <style name="Theme.Billing.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="windowSplashScreenIconBackgroundColor">@color/brand_indigo</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/freebills_launcher</item>
         <item name="postSplashScreenTheme">@style/Theme.Billing</item>
     </style>
 </resources>

@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.72" android:scaleY="0.72">
-        <path android:fillColor="#FFFFFFFF" android:pathData="M27,18 L65,18 L80,33 L80,84 Q80,88 76,88 L31,88 Q27,88 27,84 Z" />
-        <path android:fillColor="#FFB8F2DD" android:pathData="M65,18 L65,29 Q65,33 69,33 L80,33 Z" />
-        <path android:fillColor="#FF006B49" android:pathData="M37,39 L59,39 Q65,39 65,45 Q65,50 60,52 Q66,54 66,60 Q66,68 57,68 L50,68 L50,77 L44,77 L44,68 L37,68 L37,62 L55,62 Q59,62 59,59 Q59,56 55,56 L37,56 L37,50 L55,50 Q59,50 59,47 Q59,45 55,45 L37,45 Z" />
-        <path android:fillColor="#FFD4E9E1" android:pathData="M37,76 L54,76 L54,80 L37,80 Z" />
-        <path android:fillColor="#FF005B40" android:pathData="M63,54 L83,54 Q90,54 90,61 L90,84 Q90,91 83,91 L63,91 Q56,91 56,84 L56,61 Q56,54 63,54 Z" />
-        <path android:fillColor="#FFFFFFFF" android:pathData="M64,60 L82,60 Q84,60 84,62 L84,67 Q84,69 82,69 L64,69 Q62,69 62,67 L62,62 Q62,60 64,60 Z M64,73 L69,73 Q72,73 72,76 L72,79 Q72,82 69,82 L64,82 Q61,82 61,79 L61,76 Q61,73 64,73 Z M77,73 L82,73 Q85,73 85,76 L85,79 Q85,82 82,82 L77,82 Q74,82 74,79 L74,76 Q74,73 77,73 Z" />
-        <path android:fillColor="#FF00C783" android:pathData="M31,67 A13,13 0 1 1 31,93 A13,13 0 1 1 31,67 Z" />
-        <path android:fillColor="#FFFFFFFF" android:pathData="M23,80 L27,76 L31,81 L40,72 L44,76 L31,89 Z" />
-    </group>
-</vector>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/freebills_launcher"
+    android:insetLeft="13dp"
+    android:insetTop="13dp"
+    android:insetRight="13dp"
+    android:insetBottom="13dp" />

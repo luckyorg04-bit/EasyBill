@@ -184,6 +184,12 @@ fun FreeBillsSubscriptionDialog(onDismiss: () -> Unit) {
                             }
                         }
                     }
+                    OutlinedButton(
+                        onClick = { manager.refresh() },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text("Restore purchases")
+                    }
                     Text(
                         "Subscriptions are billed and managed by Google Play. Plans become purchasable after their products are published and activated in Play Console.",
                         style = MaterialTheme.typography.bodySmall,

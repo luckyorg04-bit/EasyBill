@@ -1,6 +1,9 @@
 package online.draran.billing
 
 import android.graphics.Color
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -58,6 +61,32 @@ class MainActivity : FragmentActivity() {
         splash.setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading || viewModel.unlocked == null } // Only local preferences/app-lock readiness; cloud sync never holds the splash.
 
         setContent {
+            val connectivityManager = remember {
+                getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+            }
+            var hasInternet by remember {
+                mutableStateOf(hasValidatedInternet(connectivityManager))
+            }
+            DisposableEffect(connectivityManager) {
+                fun refreshInternet() {
+                    runOnUiThread {
+                        hasInternet = hasValidatedInternet(connectivityManager)
+                    }
+                }
+                val callback = object : ConnectivityManager.NetworkCallback() {
+                    override fun onAvailable(network: Network) = refreshInternet()
+                    override fun onLost(network: Network) = refreshInternet()
+                    override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+                        val validated = capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                            capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+                        runOnUiThread { hasInternet = validated }
+                    }
+                }
+                connectivityManager.registerDefaultNetworkCallback(callback)
+                refreshInternet()
+                onDispose { runCatching { connectivityManager.unregisterNetworkCallback(callback) } }
+            }
+
             // Hilt's JVM test application intentionally has no Firebase default app. Bypass only
             // the auth gate in that isolated test process so existing app journey tests can render
             // the real billing UI. The installed BillingApplication is never treated as a test.
@@ -65,8 +94,8 @@ class MainActivity : FragmentActivity() {
             val privacyOptionsRequired by FreeBillsConsentManager.privacyOptionsRequired.collectAsStateWithLifecycle()
             val auth = remember { runCatching { FirebaseAuth.getInstance() }.getOrNull() }
             var signedIn by remember { mutableStateOf(isHiltTestApplication || auth?.currentUser != null) }
-            androidx.compose.runtime.LaunchedEffect(signedIn) {
-                if (signedIn && !isHiltTestApplication) {
+            androidx.compose.runtime.LaunchedEffect(signedIn, hasInternet) {
+                if (signedIn && hasInternet && !isHiltTestApplication) {
                     viewModel.prepareCloudBackup()
                     FreeBillsMessagingService.syncTokenIfSignedIn(this@MainActivity)
                     if (
@@ -79,7 +108,7 @@ class MainActivity : FragmentActivity() {
                             .putBoolean("notification_prompted", true).apply()
                         requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1001)
                     }
-                } else if (!isHiltTestApplication) {
+                } else if (!signedIn && !isHiltTestApplication) {
                     viewModel.resetCloudBackup()
                 }
             }
@@ -112,7 +141,9 @@ class MainActivity : FragmentActivity() {
             BillingTheme(themeMode = preferences.themeMode, dynamicColor = preferences.dynamicColor) {
                 // The lock covers the app instead of replacing it, so a half-made bill is still there after unlocking
                 val locked = signedIn && preferences.appLock && viewModel.unlocked == false && AppLock.canAuthenticate(this)
-                if (ready != null) Box(if (locked) Modifier.clearAndSetSemantics {} else Modifier) {
+                if (!hasInternet && !isHiltTestApplication) {
+                    InternetRequiredScreen()
+                } else if (ready != null) Box(if (locked) Modifier.clearAndSetSemantics {} else Modifier) {
                     when {
                         auth == null && !isHiltTestApplication -> androidx.compose.material3.Text(
                             "FreeBills could not connect to Firebase. Check the app configuration and try again.",
@@ -140,8 +171,8 @@ class MainActivity : FragmentActivity() {
                     }
                 }
                 // A text field under the lock must not keep the keyboard open
-                if (locked) androidx.compose.ui.platform.LocalFocusManager.current.clearFocus()
-                if (locked) LockScreen(onUnlock = { AppLock.prompt(this, onSuccess = viewModel::unlock) }, onLeave = ::finish)
+                if (locked && hasInternet) androidx.compose.ui.platform.LocalFocusManager.current.clearFocus()
+                if (locked && hasInternet) LockScreen(onUnlock = { AppLock.prompt(this, onSuccess = viewModel::unlock) }, onLeave = ::finish)
             }
         }
     }
@@ -195,6 +226,45 @@ private fun CloudStartupScreen(failed: Boolean, onRetry: () -> Unit) {
                 androidx.compose.foundation.layout.Spacer(Modifier.height(16.dp))
                 androidx.compose.material3.Text("Securing your business data…")
             }
+        }
+    }
+}
+
+
+private fun hasValidatedInternet(connectivityManager: ConnectivityManager): Boolean {
+    val network = connectivityManager.activeNetwork ?: return false
+    val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+    return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+        capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+}
+
+@Composable
+private fun InternetRequiredScreen() {
+    androidx.compose.material3.Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = androidx.compose.material3.MaterialTheme.colorScheme.background,
+    ) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier.fillMaxSize().padding(32.dp),
+            verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+            horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+        ) {
+            androidx.compose.material3.Icon(
+                imageVector = androidx.compose.material.icons.Icons.Outlined.WifiOff,
+                contentDescription = null,
+                modifier = Modifier.height(48.dp),
+                tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+            )
+            androidx.compose.foundation.layout.Spacer(Modifier.height(16.dp))
+            androidx.compose.material3.Text(
+                "Internet connection required",
+                style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
+            )
+            androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
+            androidx.compose.material3.Text(
+                "FreeBills works online. Connect to the internet to sign in and access your business.",
+                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
