@@ -351,6 +351,7 @@ fun BillingApp(
                     onBack = { nav.back() },
                     onOpenInvoice = ::openInvoice,
                     onCreateItem = { code -> nav.goNow(createItemRoute(code)) },
+                    onTaskSaved = ::recordSuccessfulTask,
                     newItemId = newItem,
                 )
             }

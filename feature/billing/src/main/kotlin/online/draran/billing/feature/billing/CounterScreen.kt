@@ -93,6 +93,7 @@ fun CounterRoute(
     onCreateItem: (String) -> Unit,
     newItemId: Long = 0,
     viewModel: InvoiceEditorViewModel = hiltViewModel(),
+    onTaskSaved: () -> Unit = {},
 ) {
     LaunchedEffect(newItemId) { viewModel.addNewItem(newItemId) }
     LaunchedEffect(Unit) { viewModel.init(DocType.SALE, 0, 0, 0) }
@@ -212,6 +213,7 @@ fun CounterRoute(
                 scope.launch {
                     val number = viewModel.numberOf(id)
                     viewModel.reset()
+                    onTaskSaved()
                     val r = snackbar.showSnackbar("Saved $number", actionLabel = "View bill")
                     if (r == SnackbarResult.ActionPerformed) onOpenInvoice(id)
                 }
