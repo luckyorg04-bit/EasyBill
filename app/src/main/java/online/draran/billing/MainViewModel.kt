@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import online.draran.billing.core.data.BackupManager
 import online.draran.billing.core.data.BusinessRepository
 import online.draran.billing.core.database.BillingDatabase
@@ -67,12 +68,25 @@ class MainViewModel @Inject constructor(
 
     fun prepareCloudBackup() {
         if (cloudReady || cloudSyncFailed) return
+        val uid = runCatching { FirebaseAuth.getInstance().currentUser?.uid }.getOrNull()
+
+        // A previously verified owner can use the local database immediately. Keep cloud
+        // backup in the background and never hold the entire app behind a slow network.
+        if (uid != null && cloudBackupManager.hasVerifiedOwner(uid)) {
+            cloudReady = true
+            cloudSyncFailed = false
+            viewModelScope.launch {
+                runCatching { cloudBackupManager.sync(allowRestore = false) }
+            }
+            return
+        }
+
+        // A new device/account must finish ownership restore before exposing local data.
+        // Bound the wait so a stalled connection becomes a retry state, not an endless spinner.
         viewModelScope.launch {
-            val uid = runCatching { FirebaseAuth.getInstance().currentUser?.uid }.getOrNull()
-            val ok = runCatching { cloudBackupManager.sync() }.getOrDefault(false)
-            // If this same account was already restored/verified on this install, a temporary
-            // network outage must not lock the owner out of their local data. New devices and
-            // account switches still wait for the remote archive to be verified first.
+            val ok = runCatching {
+                withTimeout(CLOUD_STARTUP_TIMEOUT_MS) { cloudBackupManager.sync() }
+            }.getOrDefault(false)
             val safeOffline = uid != null && cloudBackupManager.hasVerifiedOwner(uid)
             cloudReady = ok || safeOffline
             cloudSyncFailed = !cloudReady
@@ -149,5 +163,6 @@ class MainViewModel @Inject constructor(
 }
 
 private const val BACKUP_CHECK_MS = 60 * 60 * 1000L
+private const val CLOUD_STARTUP_TIMEOUT_MS = 25_000L
 private const val CLOUD_BACKUP_DEBOUNCE_MS = 1_500L
 const val LOCK_AFTER_MS = 60 * 1000L
