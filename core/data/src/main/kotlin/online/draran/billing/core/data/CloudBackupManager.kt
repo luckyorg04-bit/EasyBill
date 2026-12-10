@@ -352,6 +352,6 @@ class CloudBackupManager @Inject constructor(
         const val SUPABASE_URL = "https://vhdrncmysdezqjgieiii.supabase.co"
         const val PUBLISHABLE_KEY = "sb_publishable_ac0XGUzj5lrnCmqj5IWTOw_DHCE1HHV"
         const val BUCKET = "freebills-files"
-        const val TIMEOUT_MS = 45_000
+        const val TIMEOUT_MS = 12_000
     }
 }
