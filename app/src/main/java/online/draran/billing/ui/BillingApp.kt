@@ -17,7 +17,6 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -138,6 +137,10 @@ fun BillingApp(
     }
     var partiesTabType by remember { mutableStateOf(PartyType.CUSTOMER) }
     var showSubscription by remember { mutableStateOf(false) }
+    val activity = LocalContext.current as? android.app.Activity
+    fun recordSuccessfulTask() {
+        activity?.let { FreeBillsInterstitialAds.showAfterSuccessfulTask(it, BuildConfig.DEBUG) }
+    }
 
     fun newBill(type: DocType, partyId: Long = 0) = nav.go(NavInvoiceEditor(type.name, partyId = partyId))
     fun openInvoice(id: Long) = nav.go(NavInvoiceDetail(id))
@@ -289,6 +292,7 @@ fun BillingApp(
                     prefillName = r.name,
                     onBack = { nav.back() },
                     onSaved = { id ->
+                        recordSuccessfulTask()
                         nav.previousBackStackEntry?.savedStateHandle?.set(NEW_ITEM_KEY, id)
                         nav.backNow()
                     },
@@ -301,7 +305,10 @@ fun BillingApp(
                     type = PartyType.valueOf(r.type),
                     prefillName = r.name,
                     onBack = { nav.back() },
-                    onSaved = { id -> if (r.id == 0L) nav.goNow(NavPartyDetail(id)) { popUpTo<NavPartyEditor> { inclusive = true } } else nav.backNow() },
+                    onSaved = { id ->
+                        recordSuccessfulTask()
+                        if (r.id == 0L) nav.goNow(NavPartyDetail(id)) { popUpTo<NavPartyEditor> { inclusive = true } } else nav.backNow()
+                    },
                 )
             }
             composable<NavPartyDetail> { entry ->
@@ -329,6 +336,7 @@ fun BillingApp(
                     newItemId = newItem,
                     onBack = { nav.back() },
                     onSaved = { id ->
+                        recordSuccessfulTask()
                         // Editing from a bill's page: go back to that page (it refreshes itself) instead of stacking a second copy
                         val cameFromDetail = nav.previousBackStackEntry?.destination?.hierarchy?.any { it.hasRoute(NavInvoiceDetail::class) } == true
                         if (r.id != 0L && cameFromDetail) nav.backNow()
@@ -348,14 +356,6 @@ fun BillingApp(
             }
             composable<NavInvoiceDetail> { entry ->
                 val r = entry.toRoute<NavInvoiceDetail>()
-                val adContext = LocalContext.current
-                LaunchedEffect(r.id, r.saved) {
-                    if (r.saved) {
-                        (adContext as? android.app.Activity)?.let {
-                            FreeBillsInterstitialAds.showAfterSave(it, BuildConfig.DEBUG)
-                        }
-                    }
-                }
                 InvoiceDetailRoute(
                     invoiceId = r.id,
                     justSaved = r.saved,
@@ -388,12 +388,12 @@ fun BillingApp(
             }
             composable<NavPaymentEditor> { entry ->
                 val r = entry.toRoute<NavPaymentEditor>()
-                PaymentEditorRoute(PaymentDirection.valueOf(r.direction), r.id, r.partyId, onBack = { nav.back() })
+                PaymentEditorRoute(PaymentDirection.valueOf(r.direction), r.id, r.partyId, onBack = { nav.back() }, onSaved = ::recordSuccessfulTask)
             }
             composable<NavExpenses> {
                 ExpensesRoute(onBack = { nav.back() }, onOpen = { nav.go(NavExpenseEditor(it)) }, onNew = { nav.go(NavExpenseEditor()) })
             }
-            composable<NavExpenseEditor> { entry -> ExpenseEditorRoute(entry.toRoute<NavExpenseEditor>().id, onBack = { nav.back() }) }
+            composable<NavExpenseEditor> { entry -> ExpenseEditorRoute(entry.toRoute<NavExpenseEditor>().id, onBack = { nav.back() }, onSaved = ::recordSuccessfulTask) }
             composable<NavCapital> {
                 CapitalRoute(
                     onBack = { nav.back() },
@@ -417,15 +417,15 @@ fun BillingApp(
                     },
                 )
             }
-            composable<NavCashSetup> { CashSetupRoute(onBack = { nav.back() }) }
+            composable<NavCashSetup> { CashSetupRoute(onBack = { nav.back() }, onSaved = ::recordSuccessfulTask) }
             composable<NavCashMove> { entry ->
                 val r = entry.toRoute<NavCashMove>()
-                CashMoveRoute(r.id, CashMoveKind.entries.firstOrNull { it.name == r.kind }, onBack = { nav.back() })
+                CashMoveRoute(r.id, CashMoveKind.entries.firstOrNull { it.name == r.kind }, onBack = { nav.back() }, onSaved = ::recordSuccessfulTask)
             }
-            composable<NavCashCount> { CashCountRoute(onBack = { nav.back() }) }
+            composable<NavCashCount> { CashCountRoute(onBack = { nav.back() }, onSaved = ::recordSuccessfulTask) }
             composable<NavCapitalEditor> { entry ->
                 val r = entry.toRoute<NavCapitalEditor>()
-                CapitalEditorRoute(r.id, CapitalKind.entries.firstOrNull { it.name == r.kind }, r.person, onBack = { nav.back() })
+                CapitalEditorRoute(r.id, CapitalKind.entries.firstOrNull { it.name == r.kind }, r.person, onBack = { nav.back() }, onSaved = ::recordSuccessfulTask)
             }
 
             // Reports

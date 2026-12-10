@@ -1,0 +1,2 @@
+FreeBills 2.3.1
+Improved task-completion ad frequency controls and production AdMob release configuration.

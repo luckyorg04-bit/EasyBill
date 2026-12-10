@@ -200,7 +200,7 @@ fun CashBankRoute(
 }
 
 @Composable
-fun CashSetupRoute(onBack: () -> Unit, viewModel: CashSetupViewModel = hiltViewModel()) {
+fun CashSetupRoute(onBack: () -> Unit, onSaved: () -> Unit = {}, viewModel: CashSetupViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) { viewModel.load() }
     val leave = rememberDiscardGuard(viewModel.isDirty, onExit = onBack)
     Scaffold(
@@ -208,7 +208,7 @@ fun CashSetupRoute(onBack: () -> Unit, viewModel: CashSetupViewModel = hiltViewM
         bottomBar = {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(Spacing.lg)) {
                 viewModel.saveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = Spacing.sm)) }
-                Button(onClick = { viewModel.save(onBack) }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save") }
+                Button(onClick = { viewModel.save { onSaved(); onBack() } }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save") }
             }
         },
     ) { padding ->
@@ -233,7 +233,7 @@ fun CashSetupRoute(onBack: () -> Unit, viewModel: CashSetupViewModel = hiltViewM
 }
 
 @Composable
-fun CashMoveRoute(moveId: Long, kind: CashMoveKind?, onBack: () -> Unit, viewModel: CashMoveViewModel = hiltViewModel()) {
+fun CashMoveRoute(moveId: Long, kind: CashMoveKind?, onBack: () -> Unit, onSaved: () -> Unit = {}, viewModel: CashMoveViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) { viewModel.load(moveId, kind) }
     var confirmDelete by remember { mutableStateOf(false) }
     val leave = rememberDiscardGuard(viewModel.isDirty, onExit = onBack)
@@ -248,7 +248,7 @@ fun CashMoveRoute(moveId: Long, kind: CashMoveKind?, onBack: () -> Unit, viewMod
             Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(Spacing.lg)) {
                 viewModel.saveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = Spacing.sm)) }
                 if (count == null) {
-                    Button(onClick = { viewModel.save(onBack) }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save") }
+                    Button(onClick = { viewModel.save { onSaved(); onBack() } }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save") }
                 }
             }
         },
@@ -301,7 +301,7 @@ internal fun differenceText(diff: online.draran.billing.core.model.Money): Strin
 }
 
 @Composable
-fun CashCountRoute(onBack: () -> Unit, viewModel: CashCountViewModel = hiltViewModel()) {
+fun CashCountRoute(onBack: () -> Unit, onSaved: () -> Unit = {}, viewModel: CashCountViewModel = hiltViewModel()) {
     val expected by viewModel.expected.collectAsStateWithLifecycle()
     val leave = rememberDiscardGuard(viewModel.isDirty, onExit = onBack)
     Scaffold(
@@ -309,7 +309,7 @@ fun CashCountRoute(onBack: () -> Unit, viewModel: CashCountViewModel = hiltViewM
         bottomBar = {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(Spacing.lg)) {
                 viewModel.saveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = Spacing.sm)) }
-                Button(onClick = { viewModel.save(onBack) }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save count") }
+                Button(onClick = { viewModel.save { onSaved(); onBack() } }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save count") }
             }
         },
     ) { padding ->

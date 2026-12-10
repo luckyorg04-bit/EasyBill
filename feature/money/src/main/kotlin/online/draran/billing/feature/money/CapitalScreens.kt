@@ -199,6 +199,7 @@ fun CapitalEditorRoute(
     kind: CapitalKind?,
     person: String,
     onBack: () -> Unit,
+    onSaved: () -> Unit = {},
     viewModel: CapitalEditorViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(Unit) { viewModel.load(entryId, kind, person) }
@@ -216,7 +217,7 @@ fun CapitalEditorRoute(
         bottomBar = {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(Spacing.lg)) {
                 viewModel.saveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = Spacing.sm)) }
-                Button(onClick = { viewModel.save(onBack) }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save entry") }
+                Button(onClick = { viewModel.save { onSaved(); onBack() } }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save entry") }
             }
         },
     ) { padding ->

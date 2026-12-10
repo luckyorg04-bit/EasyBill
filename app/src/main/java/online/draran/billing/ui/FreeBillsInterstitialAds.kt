@@ -7,8 +7,8 @@ import com.google.android.libraries.ads.mobile.sdk.interstitial.InterstitialAdPr
 import com.google.android.libraries.ads.mobile.sdk.common.PreloadConfiguration
 
 /**
- * Test interstitials are shown only after a completed invoice save, at a capped natural break.
- * Never force a full-screen ad after every tap or form interaction.
+ * Interstitials are considered only after a successful business task is saved.
+ * A frequency cap keeps full-screen ads at natural breaks, not during taps or navigation.
  */
 object FreeBillsInterstitialAds {
     private const val PRODUCTION_UNIT = "ca-app-pub-2409245129826558/1464025715"
@@ -17,11 +17,11 @@ object FreeBillsInterstitialAds {
     private const val MIN_INTERVAL_MS = 60_000L
 
     @Volatile private var ready = false
-    private var successfulSaves = 0
+    private var successfulTasks = 0
     private var lastShownAt = 0L
 
-    // Release QA builds deliberately use Google's test inventory. Restore PRODUCTION_UNIT before publishing.
-    private fun adUnitId(debug: Boolean) = TEST_UNIT
+    // Debug uses Google's test inventory; release uses the account's production interstitial unit.
+    private fun adUnitId(debug: Boolean) = if (debug) TEST_UNIT else PRODUCTION_UNIT
 
     @Synchronized
     fun stop() {
@@ -47,16 +47,16 @@ object FreeBillsInterstitialAds {
     }
 
     @Synchronized
-    fun showAfterSave(activity: Activity, debug: Boolean) {
+    fun showAfterSuccessfulTask(activity: Activity, debug: Boolean) {
         if (
             !FreeBillsConsentManager.canRequestAds.value ||
             !FreeBillsSubscriptionManager.entitlementLoaded.value ||
             FreeBillsSubscriptionManager.isPremium.value
         ) return
-        if (!ready || activity.isFinishing || activity.isDestroyed) return
-        successfulSaves += 1
+        if (activity.isFinishing || activity.isDestroyed) return
+        successfulTasks += 1
         val now = SystemClock.elapsedRealtime()
-        if (successfulSaves % SAVE_INTERVAL != 0 || now - lastShownAt < MIN_INTERVAL_MS) return
+        if (successfulTasks % SAVE_INTERVAL != 0 || (lastShownAt > 0L && now - lastShownAt < MIN_INTERVAL_MS) || !ready) return
         val ad = InterstitialAdPreloader.pollAd(adUnitId(debug)) ?: return
         lastShownAt = now
         ad.show(activity)

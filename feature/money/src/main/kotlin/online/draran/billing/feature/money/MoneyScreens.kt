@@ -120,6 +120,7 @@ fun PaymentEditorRoute(
     paymentId: Long,
     partyId: Long,
     onBack: () -> Unit,
+    onSaved: () -> Unit = {},
     viewModel: PaymentEditorViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(Unit) { viewModel.load(direction, paymentId, partyId) }
@@ -139,7 +140,7 @@ fun PaymentEditorRoute(
         bottomBar = {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(Spacing.lg)) {
                 viewModel.saveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = Spacing.sm)) }
-                Button(onClick = { viewModel.save(onBack) }, enabled = !viewModel.linkedToBill && !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save payment") }
+                Button(onClick = { viewModel.save { onSaved(); onBack() } }, enabled = !viewModel.linkedToBill && !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save payment") }
             }
         },
     ) { padding ->
@@ -208,7 +209,7 @@ fun ExpensesRoute(onBack: () -> Unit, onOpen: (Long) -> Unit, onNew: () -> Unit,
 }
 
 @Composable
-fun ExpenseEditorRoute(expenseId: Long, onBack: () -> Unit, viewModel: ExpenseEditorViewModel = hiltViewModel()) {
+fun ExpenseEditorRoute(expenseId: Long, onBack: () -> Unit, onSaved: () -> Unit = {}, viewModel: ExpenseEditorViewModel = hiltViewModel()) {
     LaunchedEffect(Unit) { viewModel.load(expenseId) }
     var confirmDelete by remember { mutableStateOf(false) }
     val leave = rememberDiscardGuard(viewModel.isDirty, onExit = onBack)
@@ -221,7 +222,7 @@ fun ExpenseEditorRoute(expenseId: Long, onBack: () -> Unit, viewModel: ExpenseEd
         bottomBar = {
             Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(Spacing.lg)) {
                 viewModel.saveError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = Spacing.sm)) }
-                Button(onClick = { viewModel.save(onBack) }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save expense") }
+                Button(onClick = { viewModel.save { onSaved(); onBack() } }, enabled = !viewModel.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Save expense") }
             }
         },
     ) { padding ->
