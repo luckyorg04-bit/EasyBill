@@ -2,6 +2,8 @@ package online.draran.billing.ui
 
 import android.app.Activity
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -46,6 +48,8 @@ object FreeBillsSubscriptionManager {
     val message: StateFlow<String> = _message.asStateFlow()
 
     @Volatile private var billingClient: BillingClient? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var entitlementRetryCount = 0
 
     fun initialize(context: Context) {
         if (billingClient != null) return
@@ -70,11 +74,13 @@ object FreeBillsSubscriptionManager {
                     refresh()
                 } else {
                     _message.value = "Google Play Billing is unavailable. Please try again."
+                    scheduleEntitlementRetry()
                 }
             }
 
             override fun onBillingServiceDisconnected() {
-                _message.value = "Google Play disconnected. Reopen subscriptions to retry."
+                _message.value = "Google Play disconnected. Reconnecting…"
+                scheduleEntitlementRetry()
             }
         })
     }
@@ -105,12 +111,35 @@ object FreeBillsSubscriptionManager {
         val query = QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
         client.queryPurchasesAsync(query) { result, purchases ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                entitlementRetryCount = 0
                 processPurchases(purchases)
                 _entitlementLoaded.value = true
             } else {
-                _message.value = result.debugMessage
+                _message.value = result.debugMessage.ifBlank { "Could not verify subscription status. Retrying…" }
+                scheduleEntitlementRetry()
             }
         }
+    }
+
+    private fun scheduleEntitlementRetry() {
+        if (_entitlementLoaded.value || entitlementRetryCount >= RETRY_DELAYS_MS.size) return
+        val delayMs = RETRY_DELAYS_MS[entitlementRetryCount++]
+        mainHandler.postDelayed({
+            val client = billingClient ?: return@postDelayed
+            if (client.isReady) {
+                refresh()
+            } else {
+                client.startConnection(object : BillingClientStateListener {
+                    override fun onBillingSetupFinished(result: BillingResult) {
+                        if (result.responseCode == BillingClient.BillingResponseCode.OK) refresh()
+                        else scheduleEntitlementRetry()
+                    }
+                    override fun onBillingServiceDisconnected() {
+                        scheduleEntitlementRetry()
+                    }
+                })
+            }
+        }, delayMs)
     }
 
     fun purchase(activity: Activity, productId: String) {
@@ -173,5 +202,9 @@ object FreeBillsSubscriptionManager {
                 }
             }
         }
+    }
+
+    private companion object {
+        val RETRY_DELAYS_MS = longArrayOf(1_500L, 3_000L, 6_000L, 10_000L)
     }
 }
