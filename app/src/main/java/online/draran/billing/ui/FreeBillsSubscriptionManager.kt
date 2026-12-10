@@ -50,6 +50,7 @@ object FreeBillsSubscriptionManager {
     @Volatile private var billingClient: BillingClient? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private var entitlementRetryCount = 0
+    private val retryDelaysMs = longArrayOf(1_500L, 3_000L, 6_000L, 10_000L)
 
     fun initialize(context: Context) {
         if (billingClient != null) return
@@ -122,8 +123,8 @@ object FreeBillsSubscriptionManager {
     }
 
     private fun scheduleEntitlementRetry() {
-        if (_entitlementLoaded.value || entitlementRetryCount >= RETRY_DELAYS_MS.size) return
-        val delayMs = RETRY_DELAYS_MS[entitlementRetryCount++]
+        if (_entitlementLoaded.value || entitlementRetryCount >= retryDelaysMs.size) return
+        val delayMs = retryDelaysMs[entitlementRetryCount++]
         mainHandler.postDelayed({
             val client = billingClient ?: return@postDelayed
             if (client.isReady) {
@@ -204,7 +205,4 @@ object FreeBillsSubscriptionManager {
         }
     }
 
-    private companion object {
-        val RETRY_DELAYS_MS = longArrayOf(1_500L, 3_000L, 6_000L, 10_000L)
-    }
 }
