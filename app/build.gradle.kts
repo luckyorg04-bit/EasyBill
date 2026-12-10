@@ -21,11 +21,11 @@ android {
 
     defaultConfig {
         // Kept brand-neutral so the display name can change without breaking updates.
-        applicationId = "com.ghostgroup.freebills2"
+        applicationId = "com.ghostgroup.freebills"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20208
-        versionName = "2.2.8"
+        versionCode = 20209
+        versionName = "2.2.9"
     }
 
     signingConfigs {
