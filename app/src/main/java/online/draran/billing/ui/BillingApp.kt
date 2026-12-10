@@ -144,33 +144,29 @@ fun BillingApp(
 
     Scaffold(
         bottomBar = {
-            if (onboarded) {
+            if (currentTab != null) {
                 androidx.compose.foundation.layout.Column {
-                    // Keep a single anchored banner on every signed-in business screen,
-                    // including detail/editor routes; never cover controls or force a popup.
                     FreeBillsBannerAd()
-                    if (currentTab != null) {
-                        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
-                            TopLevelDestination.entries.forEach { tab ->
-                                val selected = tab == currentTab
-                                NavigationBarItem(
-                                    selected = selected,
-                                    onClick = { nav.navigateToTab(tab) },
-                                    icon = { Icon(if (selected) tab.selectedIcon else tab.unselectedIcon, contentDescription = null) },
-                                    label = {
-                                        Text(
-                                            when (tab) {
-                                                TopLevelDestination.SALES -> businessType.salesTab
-                                                TopLevelDestination.ITEMS -> businessType.itemsTab
-                                                TopLevelDestination.PARTIES -> businessType.parties
-                                                else -> stringResource(tab.label)
-                                            },
-                                            maxLines = 1,
-                                        )
+                    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
+                    TopLevelDestination.entries.forEach { tab ->
+                        val selected = tab == currentTab
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { nav.navigateToTab(tab) },
+                            icon = { Icon(if (selected) tab.selectedIcon else tab.unselectedIcon, contentDescription = null) },
+                            label = {
+                                Text(
+                                    when (tab) {
+                                        TopLevelDestination.SALES -> businessType.salesTab
+                                        TopLevelDestination.ITEMS -> businessType.itemsTab
+                                        TopLevelDestination.PARTIES -> businessType.parties
+                                        else -> stringResource(tab.label)
                                     },
+                                    maxLines = 1,
                                 )
-                            }
-                        }
+                            },
+                        )
+                    }
                     }
                 }
             }
