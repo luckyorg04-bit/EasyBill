@@ -15,6 +15,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 import java.time.LocalDate
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -61,7 +62,7 @@ class CloudBackupManager @Inject constructor(
     suspend fun sync(allowRestore: Boolean = true): Boolean = mutex.withLock {
         withContext(Dispatchers.IO) {
             val user = FirebaseAuth.getInstance().currentUser ?: return@withContext false
-            val token = runCatching { Tasks.await(user.getIdToken(false)).token }.getOrNull()
+            val token = runCatching { Tasks.await(user.getIdToken(false), 8, TimeUnit.SECONDS).token }.getOrNull()
                 ?: return@withContext false
             val uid = user.uid
             val previousUid = prefs.getString("owner_uid", null)

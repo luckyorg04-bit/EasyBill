@@ -20,8 +20,8 @@ object FreeBillsInterstitialAds {
     private var successfulSaves = 0
     private var lastShownAt = 0L
 
-    // Release QA builds deliberately use Google's test inventory. Restore PRODUCTION_UNIT before publishing.
-    private fun adUnitId(debug: Boolean) = TEST_UNIT
+    // Debug builds use Google's test inventory; signed release builds use the production unit.
+    private fun adUnitId(debug: Boolean) = if (debug) TEST_UNIT else PRODUCTION_UNIT
 
     @Synchronized
     fun stop() {
