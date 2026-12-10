@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -188,7 +189,7 @@ fun BillingApp(
         NavHost(
             navController = nav,
             startDestination = if (onboarded) NavHome else NavOnboarding,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
             // Tabs cross-fade; screens opened from them slide in from the right and back out again
             enterTransition = {
                 if (initialState.isTab() && targetState.isTab()) fadeIn(tween(200))

@@ -96,7 +96,7 @@ class MainActivity : FragmentActivity() {
             var signedIn by remember { mutableStateOf(isHiltTestApplication || auth?.currentUser != null) }
             androidx.compose.runtime.LaunchedEffect(signedIn, hasInternet) {
                 if (signedIn && hasInternet && !isHiltTestApplication) {
-                    viewModel.prepareCloudBackup()
+                    if (viewModel.cloudSyncFailed) viewModel.retryCloudBackup() else viewModel.prepareCloudBackup()
                     FreeBillsMessagingService.syncTokenIfSignedIn(this@MainActivity)
                     if (
                         auth != null &&
