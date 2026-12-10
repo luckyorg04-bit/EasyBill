@@ -57,8 +57,8 @@ object FreeBillsSubscriptionManager {
         val client = BillingClient.newBuilder(context.applicationContext)
             .enableAutoServiceReconnection()
             .setListener { result, purchases ->
-                if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                    if (purchases.isNullOrEmpty()) refresh() else processPurchases(purchases)
+                if (result.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
+                    processPurchases(purchases)
                 } else if (result.responseCode != BillingClient.BillingResponseCode.USER_CANCELED) {
                     _message.value = result.debugMessage.ifBlank { "Purchase could not be completed." }
                 }
@@ -191,37 +191,16 @@ object FreeBillsSubscriptionManager {
         }
 
         owned.filterNot { it.isAcknowledged }.forEach { purchase ->
-            acknowledgePurchase(purchase)
-        }
-    }
-
-    private fun acknowledgePurchase(purchase: Purchase, attempt: Int = 0) {
-        val client = billingClient
-        if (client == null || !client.isReady) {
-            if (attempt < retryDelaysMs.size) {
-                mainHandler.postDelayed(
-                    { acknowledgePurchase(purchase, attempt + 1) },
-                    retryDelaysMs[attempt],
-                )
-            } else {
-                _message.value = "Purchase received; Google Play acknowledgement is still pending."
-            }
-            return
-        }
-        val params = AcknowledgePurchaseParams.newBuilder()
-            .setPurchaseToken(purchase.purchaseToken)
-            .build()
-        client.acknowledgePurchase(params) { result ->
-            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                _isPremium.value = true
-                _message.value = "Subscription active. Ads are disabled."
-            } else if (attempt < retryDelaysMs.size) {
-                mainHandler.postDelayed(
-                    { acknowledgePurchase(purchase, attempt + 1) },
-                    retryDelaysMs[attempt],
-                )
-            } else {
-                _message.value = "Purchase received; Google Play acknowledgement is pending. Please reopen the app later."
+            val params = AcknowledgePurchaseParams.newBuilder()
+                .setPurchaseToken(purchase.purchaseToken)
+                .build()
+            billingClient?.acknowledgePurchase(params) { result ->
+                if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                    _isPremium.value = true
+                    _message.value = "Subscription active. Ads are disabled."
+                } else {
+                    _message.value = "Purchase received; acknowledgement is pending. Reopen the app to sync."
+                }
             }
         }
     }

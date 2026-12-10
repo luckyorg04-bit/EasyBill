@@ -249,11 +249,10 @@ private fun InternetRequiredScreen() {
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
             horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
         ) {
-            androidx.compose.material3.Icon(
-                imageVector = androidx.compose.material.icons.Icons.Outlined.WifiOff,
-                contentDescription = null,
-                modifier = Modifier.height(48.dp),
-                tint = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+            androidx.compose.material3.Text(
+                "ONLINE MODE",
+                style = androidx.compose.material3.MaterialTheme.typography.labelLarge,
+                color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
             )
             androidx.compose.foundation.layout.Spacer(Modifier.height(16.dp))
             androidx.compose.material3.Text(

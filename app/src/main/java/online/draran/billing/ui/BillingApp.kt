@@ -144,9 +144,9 @@ fun BillingApp(
 
     Scaffold(
         bottomBar = {
-            androidx.compose.foundation.layout.Column {
-                FreeBillsBannerAd()
-                if (currentTab != null) {
+            if (currentTab != null) {
+                androidx.compose.foundation.layout.Column {
+                    FreeBillsBannerAd()
                     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
                     TopLevelDestination.entries.forEach { tab ->
                         val selected = tab == currentTab
