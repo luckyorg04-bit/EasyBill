@@ -34,6 +34,7 @@ import online.draran.billing.ui.AppLock
 import online.draran.billing.notifications.FreeBillsMessagingService
 import online.draran.billing.ui.FreeBillsAuthFlow
 import online.draran.billing.ui.FreeBillsConsentManager
+import online.draran.billing.ui.OnlineOnlyGate
 import com.google.firebase.auth.FirebaseAuth
 
 @AndroidEntryPoint
@@ -110,7 +111,7 @@ class MainActivity : FragmentActivity() {
             }
 
             BillingTheme(themeMode = preferences.themeMode, dynamicColor = preferences.dynamicColor) {
-                OnlineOnlyGate {
+                OnlineOnlyGate(enabled = !isHiltTestApplication) {
                     // The lock covers the app instead of replacing it, so a half-made bill is still there after unlocking
                     val locked = signedIn && preferences.appLock && viewModel.unlocked == false && AppLock.canAuthenticate(this)
                     if (ready != null) Box(if (locked) Modifier.clearAndSetSemantics {} else Modifier) {
