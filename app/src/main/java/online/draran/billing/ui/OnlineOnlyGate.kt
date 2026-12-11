@@ -6,6 +6,7 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,10 +56,11 @@ fun OnlineOnlyGate(content: @Composable () -> Unit) {
         onDispose { runCatching { connectivity.unregisterNetworkCallback(callback) } }
     }
 
-    if (online) {
+    // Keep the app composed behind the offline curtain so an in-progress form is
+    // preserved when connectivity drops and restored when the network returns.
+    Box(Modifier.fillMaxSize()) {
         content()
-    } else {
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        if (!online) Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
             Column(
                 Modifier.fillMaxSize().padding(32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
