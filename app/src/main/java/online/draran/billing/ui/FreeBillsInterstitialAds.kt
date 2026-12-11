@@ -13,8 +13,8 @@ import com.google.android.libraries.ads.mobile.sdk.common.PreloadConfiguration
 object FreeBillsInterstitialAds {
     private const val PRODUCTION_UNIT = "ca-app-pub-2409245129826558/1464025715"
     private const val TEST_UNIT = "ca-app-pub-3940256099942544/1033173712"
-    private const val SAVE_INTERVAL = 2
-    private const val MIN_INTERVAL_MS = 60_000L
+    private const val SAVE_INTERVAL = 4
+    private const val MIN_INTERVAL_MS = 180_000L
 
     @Volatile private var ready = false
     private var successfulTasks = 0
