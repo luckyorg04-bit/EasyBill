@@ -110,38 +110,40 @@ class MainActivity : FragmentActivity() {
             }
 
             BillingTheme(themeMode = preferences.themeMode, dynamicColor = preferences.dynamicColor) {
-                // The lock covers the app instead of replacing it, so a half-made bill is still there after unlocking
-                val locked = signedIn && preferences.appLock && viewModel.unlocked == false && AppLock.canAuthenticate(this)
-                if (ready != null) Box(if (locked) Modifier.clearAndSetSemantics {} else Modifier) {
-                    when {
-                        auth == null && !isHiltTestApplication -> androidx.compose.material3.Text(
-                            "FreeBills could not connect to Firebase. Check the app configuration and try again.",
-                            color = androidx.compose.material3.MaterialTheme.colorScheme.error,
-                        )
-                        signedIn && !isHiltTestApplication && !viewModel.cloudReady -> CloudStartupScreen(
-                            failed = viewModel.cloudSyncFailed,
-                            onRetry = viewModel::retryCloudBackup,
-                        )
-                        signedIn -> BillingApp(
-                            onboarded = ready.onboarded,
-                            businessType = ready.businessType,
-                            isDarkTheme = dark,
-                            onToggleTheme = { viewModel.setThemeMode(if (dark) ThemeMode.LIGHT else ThemeMode.DARK) },
-                            versionName = BuildConfig.VERSION_NAME,
-                            onSignOut = {
-                                FreeBillsMessagingService.removeTokenForCurrentUser(this@MainActivity) {
-                                    FirebaseAuth.getInstance().signOut()
-                                }
-                            },
-                            privacyOptionsRequired = privacyOptionsRequired,
-                            onPrivacyOptions = { FreeBillsConsentManager.showPrivacyOptions(this@MainActivity) },
-                        )
-                        else -> FreeBillsAuthFlow(onAuthenticated = { signedIn = auth?.currentUser != null })
+                OnlineOnlyGate {
+                    // The lock covers the app instead of replacing it, so a half-made bill is still there after unlocking
+                    val locked = signedIn && preferences.appLock && viewModel.unlocked == false && AppLock.canAuthenticate(this)
+                    if (ready != null) Box(if (locked) Modifier.clearAndSetSemantics {} else Modifier) {
+                        when {
+                            auth == null && !isHiltTestApplication -> androidx.compose.material3.Text(
+                                "FreeBills could not connect to Firebase. Check the app configuration and try again.",
+                                color = androidx.compose.material3.MaterialTheme.colorScheme.error,
+                            )
+                            signedIn && !isHiltTestApplication && !viewModel.cloudReady -> CloudStartupScreen(
+                                failed = viewModel.cloudSyncFailed,
+                                onRetry = viewModel::retryCloudBackup,
+                            )
+                            signedIn -> BillingApp(
+                                onboarded = ready.onboarded,
+                                businessType = ready.businessType,
+                                isDarkTheme = dark,
+                                onToggleTheme = { viewModel.setThemeMode(if (dark) ThemeMode.LIGHT else ThemeMode.DARK) },
+                                versionName = BuildConfig.VERSION_NAME,
+                                onSignOut = {
+                                    FreeBillsMessagingService.removeTokenForCurrentUser(this@MainActivity) {
+                                        FirebaseAuth.getInstance().signOut()
+                                    }
+                                },
+                                privacyOptionsRequired = privacyOptionsRequired,
+                                onPrivacyOptions = { FreeBillsConsentManager.showPrivacyOptions(this@MainActivity) },
+                            )
+                            else -> FreeBillsAuthFlow(onAuthenticated = { signedIn = auth?.currentUser != null })
+                        }
                     }
+                    // A text field under the lock must not keep the keyboard open
+                    if (locked) androidx.compose.ui.platform.LocalFocusManager.current.clearFocus()
+                    if (locked) LockScreen(onUnlock = { AppLock.prompt(this, onSuccess = viewModel::unlock) }, onLeave = ::finish)
                 }
-                // A text field under the lock must not keep the keyboard open
-                if (locked) androidx.compose.ui.platform.LocalFocusManager.current.clearFocus()
-                if (locked) LockScreen(onUnlock = { AppLock.prompt(this, onSuccess = viewModel::unlock) }, onLeave = ::finish)
             }
         }
     }
