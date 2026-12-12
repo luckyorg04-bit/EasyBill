@@ -11,7 +11,8 @@ import com.google.android.libraries.ads.mobile.sdk.common.PreloadConfiguration
  * A frequency cap keeps full-screen ads at natural breaks, not during taps or navigation.
  */
 object FreeBillsInterstitialAds {
-    private const val PRODUCTION_UNIT = "ca-app-pub-2409245129826558/1464025715"
+    private const val PRIMARY_PRODUCTION_UNIT = "ca-app-pub-2409245129826558/1464025715"
+    private const val SECONDARY_PRODUCTION_UNIT = "ca-app-pub-2409245129826558/5061324093"
     private const val TEST_UNIT = "ca-app-pub-3940256099942544/1033173712"
     private const val SAVE_INTERVAL = 4
     private const val MIN_INTERVAL_MS = 180_000L
@@ -20,18 +21,17 @@ object FreeBillsInterstitialAds {
     private var successfulTasks = 0
     private var lastShownAt = 0L
 
-    // Debug uses Google's test inventory; release uses the account's production interstitial unit.
-    private fun adUnitId(debug: Boolean) = if (debug) TEST_UNIT else PRODUCTION_UNIT
+    private fun adUnitIds(debug: Boolean): List<String> =
+        if (debug) listOf(TEST_UNIT)
+        else listOf(PRIMARY_PRODUCTION_UNIT, SECONDARY_PRODUCTION_UNIT)
 
     @Synchronized
     fun stop() {
-        // Always destroy both unit IDs, even if the local ready flag is stale.
-        runCatching { InterstitialAdPreloader.destroy(PRODUCTION_UNIT) }
+        // Destroy every configured production/test preloader.
+        runCatching { InterstitialAdPreloader.destroy(PRIMARY_PRODUCTION_UNIT) }
+        runCatching { InterstitialAdPreloader.destroy(SECONDARY_PRODUCTION_UNIT) }
         runCatching { InterstitialAdPreloader.destroy(TEST_UNIT) }
-        if (ready) {
-            // The Next Gen SDK preloader continues loading until explicitly destroyed.
-            ready = false
-        }
+        ready = false
     }
 
     @Synchronized
@@ -41,8 +41,13 @@ object FreeBillsInterstitialAds {
             !FreeBillsSubscriptionManager.entitlementLoaded.value ||
             FreeBillsSubscriptionManager.isPremium.value
         ) return
-        val unit = adUnitId(debug)
-        InterstitialAdPreloader.start(unit, PreloadConfiguration(AdRequest.Builder(unit).build()))
+
+        adUnitIds(debug).forEach { unit ->
+            InterstitialAdPreloader.start(
+                unit,
+                PreloadConfiguration(AdRequest.Builder(unit).build()),
+            )
+        }
         ready = true
     }
 
@@ -56,8 +61,22 @@ object FreeBillsInterstitialAds {
         if (activity.isFinishing || activity.isDestroyed) return
         successfulTasks += 1
         val now = SystemClock.elapsedRealtime()
-        if (successfulTasks % SAVE_INTERVAL != 0 || (lastShownAt > 0L && now - lastShownAt < MIN_INTERVAL_MS) || !ready) return
-        val ad = InterstitialAdPreloader.pollAd(adUnitId(debug)) ?: return
+        if (
+            successfulTasks % SAVE_INTERVAL != 0 ||
+            (lastShownAt > 0L && now - lastShownAt < MIN_INTERVAL_MS) ||
+            !ready
+        ) return
+
+        // Alternate the primary/secondary inventory by eligible impression and fall back
+        // to the other configured unit if the preferred preloaded ad is not available.
+        val units = adUnitIds(debug)
+        val preferredIndex = ((successfulTasks / SAVE_INTERVAL) - 1) % units.size
+        val preferred = units[preferredIndex]
+        val fallback = units.firstOrNull { it != preferred }
+        val ad = InterstitialAdPreloader.pollAd(preferred)
+            ?: fallback?.let { InterstitialAdPreloader.pollAd(it) }
+            ?: return
+
         lastShownAt = now
         ad.show(activity)
     }
