@@ -10,4 +10,5 @@
     <string name="nav_items">Items</string>
     <string name="nav_parties">Parties</string>
     <string name="nav_more">More</string>
+    <string name="admob_rewarded_unit_id">ca-app-pub-2409245129826558/1900954076</string>
 </resources>
