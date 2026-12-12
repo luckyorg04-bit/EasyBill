@@ -35,7 +35,7 @@ fun FreeBillsBannerAd(modifier: Modifier = Modifier) {
         listOf("ca-app-pub-3940256099942544/9214589741")
     } else {
         listOf(
-            "ca-app-pub-2409245129826558/9007987164",
+            "ca-app-pub-2409245129826558/6291946028",
             "ca-app-pub-2409245129826558/2449804321",
         )
     }
