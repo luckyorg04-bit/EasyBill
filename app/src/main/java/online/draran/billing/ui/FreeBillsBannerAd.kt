@@ -28,27 +28,39 @@ fun FreeBillsBannerAd(modifier: Modifier = Modifier) {
     val canRequestAds by FreeBillsConsentManager.canRequestAds.collectAsState()
     val isPremium by FreeBillsSubscriptionManager.isPremium.collectAsState()
     val entitlementLoaded by FreeBillsSubscriptionManager.entitlementLoaded.collectAsState()
-    // Fail closed: never create or retain a banner until entitlement is verified.
+    // Keep the existing consent and verified-premium gates unchanged.
     if (!canRequestAds || !entitlementLoaded || isPremium) return
     val adView = remember(context) { AdView(context) }
-    val adUnitId = if (BuildConfig.DEBUG) {
-        "ca-app-pub-3940256099942544/9214589741"
+    val adUnitIds = if (BuildConfig.DEBUG) {
+        listOf("ca-app-pub-3940256099942544/9214589741")
     } else {
-        "ca-app-pub-2409245129826558/2449804321"
+        listOf(
+            "ca-app-pub-2409245129826558/9007987164",
+            "ca-app-pub-2409245129826558/2449804321",
+        )
     }
 
-    LaunchedEffect(adView, adUnitId, adsInitialized, canRequestAds, entitlementLoaded, isPremium) {
+    LaunchedEffect(adView, adUnitIds, adsInitialized, canRequestAds, entitlementLoaded, isPremium) {
         if (!isPreview && canRequestAds && adsInitialized) {
             val density = context.resources.displayMetrics.density
             val widthDp = (context.resources.displayMetrics.widthPixels / density).toInt()
             val size = AdSize.getLargeAnchoredAdaptiveBannerAdSize(context, widthDp)
-            adView.loadAd(
-                BannerAdRequest.Builder(adUnitId, size).build(),
-                object : AdLoadCallback<BannerAd> {
-                    override fun onAdLoaded(ad: BannerAd) = Unit
-                    override fun onAdFailedToLoad(adError: LoadAdError) = Unit
-                },
-            )
+
+            fun loadNextUnit(index: Int) {
+                if (index >= adUnitIds.size) return
+                val unitId = adUnitIds[index]
+                adView.loadAd(
+                    BannerAdRequest.Builder(unitId, size).build(),
+                    object : AdLoadCallback<BannerAd> {
+                        override fun onAdLoaded(ad: BannerAd) = Unit
+                        override fun onAdFailedToLoad(adError: LoadAdError) {
+                            // Try the second configured banner unit if the primary does not fill.
+                            loadNextUnit(index + 1)
+                        }
+                    },
+                )
+            }
+            loadNextUnit(0)
         }
     }
 
