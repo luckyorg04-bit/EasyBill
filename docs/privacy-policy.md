@@ -1,9 +1,10 @@
 # FreeBills Privacy Policy
 
-**Effective date:** 1 December 2026  
+**Effective date:** 13 December 2026  
 **App:** FreeBills for Android  
 **Package:** `com.ghostgroup.freebills2`  
-**Publisher:** Ghost Group of Industries  
+**Google Play developer name:** GGI  
+**Legal entity / publisher:** Ghost Group of Industries  
 **Privacy contact:** lucky.org04@gmail.com
 
 FreeBills is an offline-first billing and business-record app. It uses Firebase Authentication for account sign-in, Supabase Storage for private account-scoped cloud backups, Google AdMob for advertising in the free version, and Google Play Billing for optional ad-free subscriptions. Business records are stored locally on your device and may also be included in cloud backup archives when internet access is available.
@@ -64,7 +65,7 @@ Internet is used for account authentication, cloud backup, advertising, billing 
 
 Local records remain on your device until cleared or the app is uninstalled. Cloud backup archives remain in private storage associated with your account until removed. You can initiate an account-deletion request from **FreeBills → Settings → Account → Request account deletion**. This opens a pre-filled email containing your account email and Firebase user ID. You can also submit a request without the app at the [FreeBills account deletion page](legal/account-deletion.html).
 
-After verifying a request, Ghost Group of Industries deletes the Firebase Authentication account, the account's Supabase cloud backup objects and its Firestore device-token records. We aim to complete verified requests within 30 days. Information required to be retained for legitimate legal, security or fraud-prevention reasons may be retained for the required period; the reason will be explained to the requester.
+After verifying a request, GGI, operated by Ghost Group of Industries, deletes the Firebase Authentication account, the account's Supabase cloud backup objects and its Firestore device-token records. We aim to complete verified requests within 30 days. Information required to be retained for legitimate legal, security or fraud-prevention reasons may be retained for the required period; the reason will be explained to the requester.
 
 Account deletion does not remotely erase local business data on every device or manual backup files saved to Google Drive, Downloads, removable storage, email or another provider. Clear FreeBills app storage or uninstall the app on each device and delete those exported copies separately. Active Google Play subscriptions must be cancelled separately in Google Play.
 
@@ -78,7 +79,8 @@ This policy may be updated when app functionality, third-party components or leg
 
 ## 11. Contact
 
-**Ghost Group of Industries**  
+**Google Play developer name:** GGI  
+**Legal entity / publisher:** Ghost Group of Industries  
 Email: [lucky.org04@gmail.com](mailto:lucky.org04@gmail.com)
 
 This policy is an informational disclosure and is not legal advice.
