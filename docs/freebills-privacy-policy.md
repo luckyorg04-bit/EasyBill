@@ -4,12 +4,13 @@
 **App name:** FreeBills – Smart Billing App  
 **Android package name:** `com.ghostgroup.freebills2`  
 **Google Play developer name:** GGI  
-**Legal entity / publisher:** Ghost Group of Industries  
+**App owner and responsible publisher:** Ghost Group of Industries (GGI)  
+**Google Play publishing partner:** NextGenX Digital Agency (the app is distributed through its Play Console in collaboration with GGI)  
 **Privacy contact:** lucky.org04@gmail.com
 
 ## 1. About this policy
 
-This Privacy Policy explains how FreeBills – Smart Billing App ("FreeBills", "the app", "we" or "us") collects, uses, stores and shares information when you use the Android application. The app is published on Google Play by **GGI**, the Google Play developer name associated with **Ghost Group of Industries**.
+This Privacy Policy explains how FreeBills – Smart Billing App ("FreeBills", "the app", "we" or "us") collects, uses, stores and shares information when you use the Android application. The app is owned and operated by **Ghost Group of Industries (GGI)** and is published on Google Play under the developer name **GGI**. **NextGenX Digital Agency** provides the Google Play publishing account used for distribution in collaboration with GGI; it is identified here as the publishing partner, not as the owner of FreeBills or the entity responsible for the app's data practices.
 
 ## 2. Information processed by FreeBills
 
@@ -103,7 +104,8 @@ We may update this policy when app functionality, integrated services or applica
 ## 13. Developer and contact details
 
 **Google Play developer name:** GGI  
-**Legal entity / publisher:** Ghost Group of Industries  
+**App owner and responsible publisher:** Ghost Group of Industries (GGI)  
+**Google Play publishing partner:** NextGenX Digital Agency (publishing through its Play Console in collaboration with GGI)  
 **App:** FreeBills – Smart Billing App  
 **Android package name:** `com.ghostgroup.freebills2`  
 **Privacy contact:** [lucky.org04@gmail.com](mailto:lucky.org04@gmail.com)
