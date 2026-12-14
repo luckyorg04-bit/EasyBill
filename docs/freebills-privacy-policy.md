@@ -3,14 +3,13 @@
 **Effective date:** 13 December 2026  
 **App name:** FreeBills – Smart Billing App  
 **Android package name:** `com.ghostgroup.freebills2`  
-**Google Play developer name:** GGI  
-**App owner and responsible publisher:** Ghost Group of Industries (GGI)  
-**Google Play publishing partner:** NextGenX Digital Agency (the app is distributed through its Play Console in collaboration with GGI)  
+**Google Play publishing account / developer partner:** NextGenX Digital Agency  
+**App developer, owner and responsible publisher:** GGI — Ghost Group of Industries  
 **Privacy contact:** lucky.org04@gmail.com
 
 ## 1. About this policy
 
-This Privacy Policy explains how FreeBills – Smart Billing App ("FreeBills", "the app", "we" or "us") collects, uses, stores and shares information when you use the Android application. The app is owned and operated by **Ghost Group of Industries (GGI)** and is published on Google Play under the developer name **GGI**. **NextGenX Digital Agency** provides the Google Play publishing account used for distribution in collaboration with GGI; it is identified here as the publishing partner, not as the owner of FreeBills or the entity responsible for the app's data practices.
+This Privacy Policy explains how FreeBills – Smart Billing App ("FreeBills", "the app", "we" or "us") collects, uses, stores and shares information when you use the Android application. FreeBills is developed, owned and operated by **GGI — Ghost Group of Industries**. The app is distributed through the Google Play publishing account of **NextGenX Digital Agency**, which collaborates with GGI on Google Play publishing. GGI is responsible for the app and its data practices; NextGenX Digital Agency is identified as the Google Play publishing partner.
 
 ## 2. Information processed by FreeBills
 
@@ -103,9 +102,8 @@ We may update this policy when app functionality, integrated services or applica
 
 ## 13. Developer and contact details
 
-**Google Play developer name:** GGI  
-**App owner and responsible publisher:** Ghost Group of Industries (GGI)  
-**Google Play publishing partner:** NextGenX Digital Agency (publishing through its Play Console in collaboration with GGI)  
+**Google Play publishing account / developer partner:** NextGenX Digital Agency  
+**App developer, owner and responsible publisher:** GGI — Ghost Group of Industries  
 **App:** FreeBills – Smart Billing App  
 **Android package name:** `com.ghostgroup.freebills2`  
 **Privacy contact:** [lucky.org04@gmail.com](mailto:lucky.org04@gmail.com)
