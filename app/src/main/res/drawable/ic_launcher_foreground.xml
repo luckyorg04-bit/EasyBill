@@ -4,23 +4,9 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- A clean invoice mark, kept inside the adaptive-icon safe zone. -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M32,18 H63 L78,33 V82 C78,86 75,89 71,89 H32 C28,89 25,86 25,82 V25 C25,21 28,18 32,18 Z" />
-    <path
-        android:fillColor="#FFDDF8EC"
-        android:pathData="M63,18 V29 C63,32 65,34 68,34 H78 Z" />
-    <path
-        android:fillColor="#FF16B981"
-        android:pathData="M35,39 H52 C54,39 55,40 55,42 V46 C55,48 54,49 52,49 H35 C33,49 32,48 32,46 V42 C32,40 33,39 35,39 Z" />
-    <path
-        android:fillColor="#FF17324D"
-        android:pathData="M35,57 H66 C68,57 69,58 69,60 C69,62 68,63 66,63 H35 C33,63 32,62 32,60 C32,58 33,57 35,57 Z M35,69 H56 C58,69 59,70 59,72 C59,74 58,75 56,75 H35 C33,75 32,74 32,72 C32,70 33,69 35,69 Z" />
-    <path
-        android:fillColor="#FF16B981"
-        android:pathData="M74,57 C84,57 92,65 92,75 C92,85 84,93 74,93 C64,93 56,85 56,75 C56,65 64,57 74,57 Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M65,75 L70,80 L83,67 L87,71 L70,88 L61,79 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M25,16 H66 L83,33 V79 C83,86 78,91 71,91 H25 C18,91 13,86 13,79 V28 C13,21 18,16 25,16 Z" />
+    <path android:fillColor="#FFBCEFE0" android:pathData="M66,16 V29 C66,32 68,34 71,34 H83 Z" />
+    <path android:fillColor="#FF087F63" android:pathData="M29,38 H62 V46 H38 V54 H58 V62 H38 V77 H29 Z" />
+    <path android:fillColor="#FF12B886" android:pathData="M72,57 C84,57 94,67 94,79 C94,91 84,101 72,101 C60,101 50,91 50,79 C50,67 60,57 72,57 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M60,79 L68,87 L84,70 L89,75 L68,96 L55,84 Z" />
 </vector>
