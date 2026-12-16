@@ -4,28 +4,19 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 
+/**
+ * Connectivity observer only. It never covers the app or blocks navigation.
+ * Repositories remain responsible for retrying failed online operations.
+ */
 @Composable
 fun OnlineOnlyGate(enabled: Boolean = true, content: @Composable () -> Unit) {
     if (!enabled) {
@@ -37,9 +28,8 @@ fun OnlineOnlyGate(enabled: Boolean = true, content: @Composable () -> Unit) {
         context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     }
     var online by remember(connectivity) { mutableStateOf(hasValidatedInternet(connectivity)) }
-    var retryKey by remember { mutableStateOf(0) }
 
-    DisposableEffect(connectivity, retryKey) {
+    DisposableEffect(connectivity) {
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
                 online = hasValidatedInternet(connectivity)
@@ -59,30 +49,9 @@ fun OnlineOnlyGate(enabled: Boolean = true, content: @Composable () -> Unit) {
         onDispose { runCatching { connectivity.unregisterNetworkCallback(callback) } }
     }
 
-    // Keep the app composed behind the offline curtain so an in-progress form is
-    // preserved when connectivity drops and restored when the network returns.
-    Box(Modifier.fillMaxSize()) {
-        content()
-        if (!online) Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-            Column(
-                Modifier.fillMaxSize().padding(32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text("Internet connection required", style = MaterialTheme.typography.headlineSmall)
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    "FreeBills works online to keep your account, invoices and business data safely synced. Connect to the internet and try again.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Spacer(Modifier.height(20.dp))
-                Button(onClick = { online = hasValidatedInternet(connectivity); retryKey++ }) {
-                    Text("Retry")
-                }
-            }
-        }
-    }
+    // Keep the observer alive without turning connectivity into a full-screen gate.
+    LaunchedEffect(online) { /* state is intentionally non-blocking */ }
+    content()
 }
 
 private fun hasValidatedInternet(connectivity: ConnectivityManager): Boolean {
