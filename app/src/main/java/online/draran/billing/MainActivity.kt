@@ -56,7 +56,7 @@ class MainActivity : FragmentActivity() {
 
         // Keep the splash until the saved theme is loaded, so the app never flashes the wrong theme.
         // Also wait for the app lock setting, so a locked app never shows its data first.
-        splash.setKeepOnScreenCondition { viewModel.uiState.value is MainUiState.Loading || viewModel.unlocked == null } // Only local preferences/app-lock readiness; cloud sync never holds the splash.
+        splash.setKeepOnScreenCondition { false } // Never hold the system splash on database, network, or SDK work.
 
         setContent {
             // Hilt's JVM test application intentionally has no Firebase default app. Bypass only
@@ -140,6 +140,22 @@ class MainActivity : FragmentActivity() {
                             )
                             else -> FreeBillsAuthFlow(onAuthenticated = { signedIn = auth?.currentUser != null })
                         }
+                    } else {
+                        androidx.compose.material3.Surface(
+                            modifier = Modifier.fillMaxSize(),
+                            color = androidx.compose.material3.MaterialTheme.colorScheme.background,
+                        ) {
+                            androidx.compose.foundation.layout.Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = androidx.compose.ui.Alignment.Center,
+                            ) {
+                                androidx.compose.material3.Text(
+                                    "FreeBills",
+                                    style = androidx.compose.material3.MaterialTheme.typography.headlineMedium,
+                                    color = androidx.compose.material3.MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
                     }
                     // A text field under the lock must not keep the keyboard open
                     if (locked) androidx.compose.ui.platform.LocalFocusManager.current.clearFocus()
@@ -194,9 +210,11 @@ private fun CloudStartupScreen(failed: Boolean, onRetry: () -> Unit) {
                 androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
                 androidx.compose.material3.Button(onClick = onRetry) { androidx.compose.material3.Text("Retry cloud verification") }
             } else {
-                androidx.compose.material3.CircularProgressIndicator()
-                androidx.compose.foundation.layout.Spacer(Modifier.height(16.dp))
-                androidx.compose.material3.Text("Securing your business data…")
+                androidx.compose.material3.Text(
+                    "FreeBills is preparing your secure account sync. Your business data stays protected while verification completes.",
+                    style = androidx.compose.material3.MaterialTheme.typography.bodyLarge,
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
